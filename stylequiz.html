@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Your Style | Dressaura</title>
+
+    <link rel="stylesheet" href="stylequiz.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <a href="index.html" class="brand">
+
+            <img src="Group 1.png" alt="Dressaura Logo">
+
+            <span>DRESS AURA</span>
+
+        </a>
+
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="wardrobe.html">Wardrobe</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="quiz-page">
+
+
+        <!-- INTRO -->
+
+        <section class="intro">
+
+            <p class="eyebrow">
+                03 / PERSONAL STYLE
+            </p>
+
+            <h1>
+                Let's create your
+                <span>perfect look.</span>
+            </h1>
+
+            <p class="intro-text">
+                Just answer three simple questions.
+                Dressaura will use them to understand
+                the context of your outfit.
+            </p>
+
+        </section>
+
+
+        <!-- ================= PROGRESS ================= -->
+
+        <div class="progress">
+
+            <div class="progress-step active">
+                <span>01</span>
+                <p>About you</p>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+                <span>02</span>
+                <p>Time</p>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+                <span>03</span>
+                <p>Occasion</p>
+            </div>
+
+        </div>
+
+
+        <!-- ================= QUESTION 1 ================= -->
+
+        <section class="question">
+
+            <div class="question-heading">
+
+                <span>01</span>
+
+                <div>
+
+                    <h2>What's your skin tone?</h2>
+
+                    <p>
+                        Choose the closest option.
+                        Not sure? That's okay.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="options skin-options">
+
+
+                <button
+                    type="button"
+                    class="option skin-option"
+                    data-value="Light">
+
+                    <div class="skin-circle light"></div>
+
+                    <div>
+                        <strong>Light</strong>
+                        <small>Light skin tone</small>
+                    </div>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option skin-option"
+                    data-value="Medium">
+
+                    <div class="skin-circle medium"></div>
+
+                    <div>
+                        <strong>Medium</strong>
+                        <small>Medium skin tone</small>
+                    </div>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option skin-option"
+                    data-value="Deep">
+
+                    <div class="skin-circle deep"></div>
+
+                    <div>
+                        <strong>Deep</strong>
+                        <small>Deep skin tone</small>
+                    </div>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option skin-option"
+                    data-value="Unknown">
+
+                    <div class="question-circle">
+                        ?
+                    </div>
+
+                    <div>
+                        <strong>Not sure</strong>
+                        <small>Skip for now</small>
+                    </div>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= QUESTION 2 ================= -->
+
+        <section class="question">
+
+            <div class="question-heading">
+
+                <span>02</span>
+
+                <div>
+
+                    <h2>When are you dressing?</h2>
+
+                    <p>
+                        This helps us understand the mood and lighting.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="options time-options">
+
+
+                <button
+                    type="button"
+                    class="option time-option"
+                    data-value="Morning">
+
+                    <div class="time-symbol">
+                        ☼
+                    </div>
+
+                    <div>
+                        <strong>Morning</strong>
+                        <small>6 AM – 12 PM</small>
+                    </div>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option time-option"
+                    data-value="Afternoon">
+
+                    <div class="time-symbol">
+                        ◉
+                    </div>
+
+                    <div>
+                        <strong>Afternoon</strong>
+                        <small>12 PM – 5 PM</small>
+                    </div>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option time-option"
+                    data-value="Evening / Night">
+
+                    <div class="time-symbol">
+                        ☾
+                    </div>
+
+                    <div>
+                        <strong>Evening / Night</strong>
+                        <small>5 PM onwards</small>
+                    </div>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= QUESTION 3 ================= -->
+
+        <section class="question">
+
+            <div class="question-heading">
+
+                <span>03</span>
+
+                <div>
+
+                    <h2>What's the occasion?</h2>
+
+                    <p>
+                        Where are you planning to wear this outfit?
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="options occasion-options">
+
+
+                <button
+                    type="button"
+                    class="option occasion-option"
+                    data-value="Interview">
+
+                    <div class="occasion-number">
+                        01
+                    </div>
+
+                    <div>
+                        <strong>Interview</strong>
+                        <small>Professional</small>
+                    </div>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option occasion-option"
+                    data-value="Party">
+
+                    <div class="occasion-number">
+                        02
+                    </div>
+
+                    <div>
+                        <strong>Party</strong>
+                        <small>Fun & social</small>
+                    </div>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option occasion-option"
+                    data-value="Wedding">
+
+                    <div class="occasion-number">
+                        03
+                    </div>
+
+                    <div>
+                        <strong>Wedding</strong>
+                        <small>Celebration</small>
+                    </div>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option occasion-option"
+                    data-value="Office">
+
+                    <div class="occasion-number">
+                        04
+                    </div>
+
+                    <div>
+                        <strong>Office</strong>
+                        <small>Work & professional</small>
+                    </div>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option occasion-option"
+                    data-value="Casual">
+
+                    <div class="occasion-number">
+                        05
+                    </div>
+
+                    <div>
+                        <strong>Casual</strong>
+                        <small>Relaxed & everyday</small>
+                    </div>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option occasion-option"
+                    data-value="Other">
+
+                    <div class="occasion-number">
+                        06
+                    </div>
+
+                    <div>
+                        <strong>Other</strong>
+                        <small>Something different</small>
+                    </div>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FINAL CTA ================= -->
+
+        <section class="finish">
+
+            <div class="finish-text">
+
+                <p>ALMOST THERE</p>
+
+                <span>
+                    Your answers will help Dressaura
+                    create a more relevant suggestion.
+                </span>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="getSuggestions">
+
+                Get AI Suggestions
+
+                <span>↗</span>
+
+            </button>
+
+        </section>
+
+
+    </main>
+
+
+    <script src="stylequiz.js"></script>
+
+</body>
+
+</html>

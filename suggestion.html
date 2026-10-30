@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dressaura AI Stylist</title>
+
+    <link rel="stylesheet" href="suggestion.css">
+
+</head>
+
+
+<body>
+
+    <!-- ========================================
+         HEADER
+    ========================================= -->
+
+    <header>
+
+        <div class="brand">
+            <h1>Dressaura</h1>
+            <span>AI STYLE</span>
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="wardrobe.html">Wardrobe</a>
+
+            <a href="upload.html">Upload</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ========================================
+         MAIN
+    ========================================= -->
+
+    <main class="container">
+
+
+        <!-- PAGE INTRO -->
+
+        <section class="page-intro">
+
+            <p class="eyebrow">
+                PERSONAL STYLE ANALYSIS
+            </p>
+
+            <h2>
+                Your AI Style Report
+            </h2>
+
+            <p class="intro-text">
+                Dressaura has analyzed your outfit and prepared
+                personalized styling advice.
+            </p>
+
+        </section>
+
+
+
+        <!-- ========================================
+             HERO / OUTFIT + VERDICT
+        ========================================= -->
+
+        <section class="hero-section">
+
+
+            <!-- OUTFIT IMAGE -->
+
+            <div class="outfit-card">
+
+                <div class="section-label">
+                    YOUR OUTFIT
+                </div>
+
+                <div class="image-wrapper">
+
+                    <img id="previewImage" src="" alt="Uploaded Outfit">
+
+                </div>
+
+            </div>
+
+
+
+            <!-- VERDICT -->
+
+            <div class="verdict-card">
+
+                <div class="section-label">
+                    DRESSAURA'S TAKE
+                </div>
+
+                <h3>
+                    Overall Verdict
+                </h3>
+
+                <p id="verdict" class="verdict-text"></p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             WHY IT WORKS
+        ========================================= -->
+
+        <section class="analysis-card">
+
+            <div class="card-number">
+                01
+            </div>
+
+            <div class="card-content">
+
+                <p class="section-label">
+                    THE REASONING
+                </p>
+
+                <h3>
+                    Why does it work?
+                </h3>
+
+                <p id="why"></p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             BEST FOR / NOT FOR
+        ========================================= -->
+
+        <section class="two-column">
+
+
+            <!-- BEST FOR -->
+
+            <div class="list-card best-card">
+
+                <div class="card-top">
+
+                    <span class="list-icon">
+                        ✓
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            OCCASIONS
+                        </p>
+
+                        <h3>
+                            Best For
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <ul id="bestFor"></ul>
+
+            </div>
+
+
+
+            <!-- NOT RECOMMENDED -->
+
+            <div class="list-card not-card">
+
+                <div class="card-top">
+
+                    <span class="list-icon">
+                        ×
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            CONSIDER A DIFFERENT LOOK
+                        </p>
+
+                        <h3>
+                            Not Recommended For
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <ul id="notFor"></ul>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             STYLING SUGGESTIONS
+        ========================================= -->
+
+        <section class="suggestions-card">
+
+            <div class="suggestion-heading">
+
+                <div>
+
+                    <p class="section-label">
+                        DRESSAURA EDIT
+                    </p>
+
+                    <h3>
+                        Style It Better
+                    </h3>
+
+                </div>
+
+                <span class="sparkle">
+                    ✦
+                </span>
+
+            </div>
+
+
+            <ul id="suggestions"></ul>
+
+        </section>
+
+
+
+        <!-- ========================================
+     ASK DRESSAURA
+========================================= -->
+
+        <section class="chat-card">
+
+            <div class="chat-info">
+
+                <p class="section-label">
+                    CONTINUE STYLING
+                </p>
+
+                <h3>
+                    Ask Dressaura
+                </h3>
+
+                <p>
+                    Have a question about this outfit?
+                    Dressaura can help you style it.
+                </p>
+
+            </div>
+
+
+            <div class="chat-area">
+
+                <div id="chatMessages" class="chat-messages"></div>
+
+
+                <div class="chat-box">
+
+                    <input type="text" id="chatInput" placeholder="Ask anything about this outfit..."
+                        autocomplete="off">
+
+                    <button type="button" id="askButton">
+                        Ask
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             SAVE
+        ========================================= -->
+
+        <div class="save-section">
+
+            <button id="save">
+
+                <span>♡</span>
+
+                Save to Wardrobe
+
+            </button>
+
+            <p>
+                Keep this look in your Dressaura wardrobe.
+            </p>
+
+        </div>
+
+
+    </main>
+
+
+    <script src="suggestion.js"></script>
+
+</body>
+
+</html>

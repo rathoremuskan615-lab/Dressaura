@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Wardrobe | DRESS AURA</title>
+
+    <link rel="stylesheet" href="wardrobe.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+
+            <img
+                src="Group 1.png"
+                alt="Dressaura Logo"
+            >
+
+            <span>DRESS AURA</span>
+
+        </a>
+
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="upload.html" class="add-link">
+                + Add Clothes
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="wardrobe-page">
+
+
+        <!-- ================= HERO ================= -->
+
+        <section class="wardrobe-hero">
+
+            <div class="hero-left">
+
+                <p class="eyebrow">
+                    01 / YOUR COLLECTION
+                </p>
+
+                <h1>
+                    My Virtual
+                    <span>Wardrobe.</span>
+                </h1>
+
+                <p class="hero-description">
+
+                    A personal collection of everything
+                    you wear, ready to be styled by Dressaura.
+
+                </p>
+
+            </div>
+
+
+            <div class="hero-side">
+
+                <div class="hero-number">
+                    01
+                </div>
+
+                <p>
+                    YOUR CLOTHES.<br>
+                    YOUR STYLE.<br>
+                    YOUR RULES.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATS ================= -->
+
+        <section class="wardrobe-stats">
+
+            <div class="stat">
+
+                <span id="itemCount">0</span>
+
+                <p>ITEMS</p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span id="categoryCount">0</span>
+
+                <p>CATEGORIES</p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span id="statusText">READY</span>
+
+                <p>AI STATUS</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FILTER ================= -->
+
+        <section class="collection-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="section-label">
+                        YOUR COLLECTION
+                    </p>
+
+                    <h2>
+                        Everything you own.
+                    </h2>
+
+                </div>
+
+
+                <a
+                    href="upload.html"
+                    class="small-add"
+                >
+                    + Add another piece
+                </a>
+
+            </div>
+
+
+            <div class="filters">
+
+                <button
+                    class="filter active"
+                    data-filter="All"
+                >
+                    All
+                </button>
+
+                <button
+                    class="filter"
+                    data-filter="Top"
+                >
+                    Top
+                </button>
+
+                <button
+                    class="filter"
+                    data-filter="Bottom"
+                >
+                    Bottom
+                </button>
+
+                <button
+                    class="filter"
+                    data-filter="Full"
+                >
+                    Full
+                </button>
+
+                <button
+                    class="filter"
+                    data-filter="Shoes"
+                >
+                    Shoes
+                </button>
+
+                <button
+                    class="filter"
+                    data-filter="Accessories"
+                >
+                    Accessories
+                </button>
+
+            </div>
+
+
+            <!-- CLOTHES -->
+
+            <div id="wardrobeBox" class="wardrobe-grid">
+
+                <!-- JavaScript loads clothes here -->
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div
+                id="emptyState"
+                class="empty-state"
+                style="display: none;"
+            >
+
+                <div class="empty-number">
+                    00
+                </div>
+
+                <div>
+
+                    <p class="section-label">
+                        YOUR WARDROBE IS WAITING
+                    </p>
+
+                    <h2>
+                        Start with one piece.
+                    </h2>
+
+                    <p>
+                        Upload your first clothing item and
+                        begin building your personal wardrobe.
+                    </p>
+
+                    <a href="upload.html">
+                        Add Your First Piece ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= AI STYLING ================= -->
+
+        <section class="ai-section">
+
+            <div class="ai-number">
+                02
+            </div>
+
+
+            <div class="ai-content">
+
+                <p class="eyebrow">
+                    DRESSAURA AI
+                </p>
+
+                <h2>
+                    Your wardrobe
+                    <span>can become a look.</span>
+                </h2>
+
+                <p>
+                    Tell Dressaura where you're going,
+                    when you're going and what kind of
+                    style you're looking for.
+                </p>
+
+                <button id="styleBtn">
+
+                    Create AI Look
+
+                    <span>↗</span>
+
+                </button>
+
+            </div>
+
+
+            <div class="ai-decoration">
+
+                <span>STYLE</span>
+
+                <span>CONTEXT</span>
+
+                <span>AI</span>
+
+                <span>LOOK</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SURPRISE ================= -->
+
+        <section class="surprise-section">
+
+            <div>
+
+                <p class="section-label">
+                    DON'T KNOW WHAT TO WEAR?
+                </p>
+
+                <h2>
+                    Let Dressaura
+                    <span>surprise you.</span>
+                </h2>
+
+            </div>
+
+
+            <button id="surpriseBtn">
+
+                ✦ Surprise My Outfit
+
+                <span>↗</span>
+
+            </button>
+
+        </section>
+
+
+        <!-- ================= SURPRISE RESULT ================= -->
+
+        <div
+            id="surpriseResult"
+            class="surprise-result"
+        ></div>
+
+
+    </main>
+
+
+    <script src="wardrobe.js"></script>
+
+</body>
+
+</html>

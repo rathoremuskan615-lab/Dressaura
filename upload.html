@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload | Dressaura</title>
+
+    <link rel="stylesheet" href="upload.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <a href="index.html" class="brand">
+
+            <img src="Group 1.png" alt="Dressaura Logo">
+
+            <span>DRESS AURA</span>
+
+        </a>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="wardrobe.html">Wardrobe</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="upload-page">
+
+        <!-- LEFT INTRO -->
+
+        <section class="intro-section">
+
+            <p class="eyebrow">01 / ADD TO WARDROBE</p>
+
+            <h1>
+                Give your wardrobe
+                <span>another piece.</span>
+            </h1>
+
+            <p class="intro-text">
+                Upload a clothing item and let Dressaura
+                understand what belongs in your wardrobe.
+            </p>
+
+            <div class="mini-info">
+
+                <div>
+                    <strong>01</strong>
+                    <span>Upload</span>
+                </div>
+
+                <div>
+                    <strong>02</strong>
+                    <span>Categorize</span>
+                </div>
+
+                <div>
+                    <strong>03</strong>
+                    <span>Style</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT WORKSPACE -->
+
+        <section class="upload-workspace">
+
+
+            <!-- IMAGE UPLOAD -->
+
+            <div class="upload-card">
+
+                <input type="file" id="imageUpload" accept="image/*" hidden>
+
+                <label for="imageUpload" class="upload-area">
+
+                    <div class="upload-icon">
+                        +
+                    </div>
+
+                    <p class="upload-title">
+                        Add your clothing
+                    </p>
+
+                    <p class="upload-subtitle">
+                        Click to browse or paste an image
+                    </p>
+
+                    <span class="paste-text">
+                        CTRL + V
+                    </span>
+
+                </label>
+
+
+                <!-- IMAGE PREVIEW -->
+
+                <div class="preview-container">
+
+                    <img id="preview" src="" alt="Clothing preview">
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY -->
+
+            <div class="category-section">
+
+                <div class="section-heading">
+
+                    <span>02</span>
+
+                    <div>
+                        <p>CATEGORY</p>
+                        <small>What type of clothing is this?</small>
+                    </div>
+
+                </div>
+
+
+                <div class="categories">
+
+                    <button type="button" class="category-btn" data-category="Top">
+                        Top
+                    </button>
+
+                    <button type="button" class="category-btn" data-category="Bottom">
+                        Bottom
+                    </button>
+
+                    <button type="button" class="category-btn" data-category="Full">
+                        Full
+                    </button>
+
+                    <button type="button" class="category-btn" data-category="Shoes">
+                        Shoes
+                    </button>
+
+                    <button type="button" class="category-btn" data-category="Accessories">
+                        Accessories
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="actions">
+
+                <button type="button" id="addWardrobeBtn" class="primary-btn">
+
+                    <span>Add to My Wardrobe</span>
+
+                    <span class="arrow">↗</span>
+
+                </button>
+
+
+                <button type="button" id="askDressauraBtn" class="secondary-btn">
+
+                    Ask Dressaura
+
+                </button>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= BOTTOM LINE ================= -->
+
+    <div class="bottom-note">
+
+        <span>YOUR WARDROBE</span>
+
+        <p>
+            Every piece you add becomes part of your personal style library.
+        </p>
+
+    </div>
+
+
+    <!-- ================= SCRIPT ================= -->
+
+    <script>
+
+        const imageUpload = document.getElementById("imageUpload");
+        const preview = document.getElementById("preview");
+
+        const uploadArea = document.querySelector(".upload-area");
+        const categoryButtons = document.querySelectorAll(".category-btn");
+
+        let selectedCategory = "";
+
+
+        /* ================= IMAGE UPLOAD ================= */
+
+        imageUpload.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) return;
+
+            showImage(file);
+
+        });
+
+
+        /* ================= SHOW IMAGE ================= */
+
+        function showImage(file) {
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+
+                preview.src = event.target.result;
+
+                preview.style.display = "block";
+
+                uploadArea.classList.add("has-image");
+
+                localStorage.setItem(
+                    "uploadedImage",
+                    event.target.result
+                );
+
+            };
+
+            reader.readAsDataURL(file);
+
+        }
+
+
+        /* ================= PASTE IMAGE ================= */
+
+        document.addEventListener("paste", function (event) {
+
+            const items = event.clipboardData.items;
+
+            for (let item of items) {
+
+                if (item.type.startsWith("image/")) {
+
+                    const file = item.getAsFile();
+
+                    if (file) {
+                        showImage(file);
+                    }
+
+                    break;
+                }
+
+            }
+
+        });
+
+
+        /* ================= CATEGORY ================= */
+
+        categoryButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                categoryButtons.forEach(btn => {
+                    btn.classList.remove("selected");
+                });
+
+                this.classList.add("selected");
+
+                selectedCategory =
+                    this.dataset.category;
+
+                localStorage.setItem(
+                    "category",
+                    selectedCategory
+                );
+
+            });
+
+        });
+
+
+        /* ================= LOAD SAVED DATA ================= */
+
+        const savedImage =
+            localStorage.getItem("uploadedImage");
+
+        const savedCategory =
+            localStorage.getItem("category");
+
+
+        if (savedImage) {
+
+            preview.src = savedImage;
+
+            preview.style.display = "block";
+
+            uploadArea.classList.add("has-image");
+
+        }
+
+
+        if (savedCategory) {
+
+            selectedCategory = savedCategory;
+
+            categoryButtons.forEach(button => {
+
+                if (
+                    button.dataset.category ===
+                    savedCategory
+                ) {
+
+                    button.classList.add("selected");
+
+                }
+
+            });
+
+        }
+
+
+        /* ================= ADD TO WARDROBE ================= */
+
+        document
+            .getElementById("addWardrobeBtn")
+            .addEventListener("click", function () {
+
+                if (!localStorage.getItem("uploadedImage")) {
+
+                    alert("Please upload a clothing image first.");
+
+                    return;
+
+                }
+
+                if (!selectedCategory) {
+
+                    alert("Please select a category.");
+
+                    return;
+
+                }
+
+                /*
+                    Your existing backend/database
+                    saving logic can remain here.
+                */
+
+                alert("Clothing added to your wardrobe!");
+
+            });
+
+
+        /* ================= ASK DRESSAURA ================= */
+
+        document
+            .getElementById("askDressauraBtn")
+            .addEventListener("click", function () {
+
+                window.location.href = "occasion.html";
+
+            });
+
+    </script>
+
+</body>
+
+</html>

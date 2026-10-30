@@ -1,0 +1,133 @@
+body {
+
+    background: #F3E4C9;
+
+    height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-family: Poppins, sans-serif;
+
+}
+
+
+
+.login-box {
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+}
+
+
+
+input {
+
+    display: block;
+
+    width: 250px;
+
+    padding: 12px;
+
+    margin: 15px;
+
+    border-radius: 10px;
+
+}
+
+
+
+button {
+
+    background: #0A2947;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 30px;
+
+    border-radius: 25px;
+
+    cursor: pointer;
+
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 32px !important;
+    padding: 5px !important;
+
+    background: transparent !important;
+    color: #0A2947 !important;
+
+    border: none !important;
+    font-size: 18px !important;
+
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    background: transparent !important;
+    color: #8B5E3C !important;
+}
+/* Password Show/Hide Button */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.password-wrapper .toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 30px !important;
+    height: 30px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    color: #0A2947 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    font-size: 18px !important;
+    cursor: pointer;
+}
+
+.password-wrapper .toggle-password:hover {
+    background: transparent !important;
+    color: #8B5E3C !important;
+}

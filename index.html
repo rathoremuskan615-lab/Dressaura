@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DRESS AURA | AI Virtual Wardrobe</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+
+            <img src="Group 1.png" alt="Dress Aura Logo">
+
+            <div>
+                <h2>DRESS AURA</h2>
+                <span>AI STYLE STUDIO</span>
+            </div>
+
+        </a>
+
+
+        <nav>
+
+            <a href="index.html" class="active">Home</a>
+
+            <a href="upload.html">Try AI</a>
+
+            <a href="wardrobe.html">Wardrobe</a>
+
+            <a href="login.html">Login</a>
+
+            <a href="signup.html" class="signup-btn">
+                Sign Up
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <main>
+
+        <section class="hero">
+
+
+            <!-- LEFT CONTENT -->
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    YOUR PERSONAL AI STYLIST
+                </div>
+
+
+                <h1>
+                    Style is not
+                    <span>chosen.</span>
+                    <br>
+                    It's <em>discovered.</em>
+                </h1>
+
+
+                <p class="hero-description">
+
+                    Dressaura understands your wardrobe,
+                    occasion and personal style — then turns
+                    them into a look that makes sense for you.
+
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <button
+                        class="primary-btn"
+                        onclick="openUpload()">
+
+                        Build My Look
+
+                        <span>↗</span>
+
+                    </button>
+
+
+                    <a href="#how-it-works" class="text-btn">
+                        Explore how it works
+                        <span>↓</span>
+                    </a>
+
+                </div>
+
+
+                <!-- MINI STATS -->
+
+                <div class="hero-stats">
+
+                    <div>
+                        <strong>01</strong>
+                        <span>Upload</span>
+                    </div>
+
+                    <div>
+                        <strong>02</strong>
+                        <span>Context</span>
+                    </div>
+
+                    <div>
+                        <strong>03</strong>
+                        <span>Style</span>
+                    </div>
+
+                    <div>
+                        <strong>04</strong>
+                        <span>AI Look</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 INTERACTIVE STYLE VISUAL
+            ====================================== -->
+
+            <div class="style-stage">
+
+
+                <!-- BACKGROUND NUMBER -->
+
+                <div class="stage-number">
+                    01
+                </div>
+
+
+                <!-- MAIN FASHION PANEL -->
+
+                <div class="fashion-panel">
+
+
+                    <div class="panel-top">
+
+                        <span>
+                            DRESSAURA / AI ANALYSIS
+                        </span>
+
+                        <span>
+                            LIVE
+                            <i></i>
+                        </span>
+
+                    </div>
+
+
+                    <!-- OUTFIT VISUAL -->
+
+                    <div class="outfit-visual">
+
+                        <div class="visual-circle"></div>
+
+                        <div class="clothing-shape top-shape">
+                            👕
+                        </div>
+
+                        <div class="clothing-shape bottom-shape">
+                            👖
+                        </div>
+
+                        <div class="clothing-shape shoe-shape">
+                            👟
+                        </div>
+
+                    </div>
+
+
+                    <!-- STYLE INFO -->
+
+                    <div class="style-info">
+
+                        <div>
+
+                            <small>
+                                CURRENT LOOK
+                            </small>
+
+                            <h3 id="lookTitle">
+                                Everyday Ease
+                            </h3>
+
+                        </div>
+
+
+                        <div class="look-number">
+                            01 / 03
+                        </div>
+
+                    </div>
+
+
+                    <!-- AI TAGS -->
+
+                    <div class="style-tags">
+
+                        <span>
+                            CASUAL
+                        </span>
+
+                        <span>
+                            DAY
+                        </span>
+
+                        <span>
+                            NEUTRAL
+                        </span>
+
+                    </div>
+
+
+                    <!-- AI INSIGHT -->
+
+                    <div class="ai-insight">
+
+                        <div class="insight-icon">
+                            ✦
+                        </div>
+
+                        <div>
+
+                            <small>
+                                DRESSAURA AI
+                            </small>
+
+                            <p id="aiInsight">
+                                Balanced neutrals create an
+                                effortless everyday look.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FLOATING OCCASION CARD -->
+
+                <div class="floating-card occasion-card">
+
+                    <span class="floating-label">
+                        OCCASION
+                    </span>
+
+                    <strong id="occasionText">
+                        Casual
+                    </strong>
+
+                    <span class="floating-arrow">
+                        ↗
+                    </span>
+
+                </div>
+
+
+
+                <!-- FLOATING STYLE CARD -->
+
+                <div class="floating-card time-card">
+
+                    <span class="floating-label">
+                        TIME
+                    </span>
+
+                    <strong id="timeText">
+                        Daytime
+                    </strong>
+
+                    <span class="floating-arrow">
+                        ☀
+                    </span>
+
+                </div>
+
+
+
+                <!-- SLIDER DOTS -->
+
+                <div class="style-controls">
+
+                    <button class="style-dot active" data-slide="0">
+                        01
+                    </button>
+
+                    <button class="style-dot" data-slide="1">
+                        02
+                    </button>
+
+                    <button class="style-dot" data-slide="2">
+                        03
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             STYLE STRIP
+        ========================================== -->
+
+        <section class="style-strip">
+
+            <div class="strip-item">
+                <span>01</span>
+                PERSONAL STYLE
+            </div>
+
+            <div class="strip-line"></div>
+
+            <div class="strip-item">
+                <span>02</span>
+                SMART WARDROBE
+            </div>
+
+            <div class="strip-line"></div>
+
+            <div class="strip-item">
+                <span>03</span>
+                AI ANALYSIS
+            </div>
+
+            <div class="strip-line"></div>
+
+            <div class="strip-item">
+                <span>04</span>
+                BETTER OUTFITS
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             HOW IT WORKS
+        ========================================== -->
+
+        <section
+            class="how-section"
+            id="how-it-works">
+
+
+            <div class="section-heading">
+
+                <span class="section-number">
+                    01 — HOW IT WORKS
+                </span>
+
+                <h2>
+                    From wardrobe<br>
+                    to <em>your look.</em>
+                </h2>
+
+                <p>
+                    Dressaura combines what you own with
+                    the context of where you're going.
+                </p>
+
+            </div>
+
+
+
+            <div class="process">
+
+
+                <div class="process-item">
+
+                    <div class="process-number">
+                        01
+                    </div>
+
+                    <div class="process-content">
+
+                        <h3>
+                            Your Wardrobe
+                        </h3>
+
+                        <p>
+                            Upload the clothes you already own
+                            and create your digital wardrobe.
+                        </p>
+
+                    </div>
+
+                    <span class="process-arrow">
+                        ↗
+                    </span>
+
+                </div>
+
+
+
+                <div class="process-item">
+
+                    <div class="process-number">
+                        02
+                    </div>
+
+                    <div class="process-content">
+
+                        <h3>
+                            Your Context
+                        </h3>
+
+                        <p>
+                            Tell Dressaura the occasion,
+                            time and style you're looking for.
+                        </p>
+
+                    </div>
+
+                    <span class="process-arrow">
+                        ↗
+                    </span>
+
+                </div>
+
+
+
+                <div class="process-item">
+
+                    <div class="process-number">
+                        03
+                    </div>
+
+                    <div class="process-content">
+
+                        <h3>
+                            AI Analysis
+                        </h3>
+
+                        <p>
+                            AI analyses the combination and
+                            gives practical styling advice.
+                        </p>
+
+                    </div>
+
+                    <span class="process-arrow">
+                        ↗
+                    </span>
+
+                </div>
+
+
+
+                <div class="process-item featured-process">
+
+                    <div class="process-number">
+                        04
+                    </div>
+
+                    <div class="process-content">
+
+                        <h3>
+                            Your Look
+                        </h3>
+
+                        <p>
+                            Get a personalized outfit direction
+                            instead of a generic fashion rule.
+                        </p>
+
+                    </div>
+
+                    <span class="process-arrow">
+                        ✦
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             STYLE CATEGORIES
+        ========================================== -->
+
+        <section class="style-section">
+
+
+            <div class="style-section-header">
+
+                <div>
+
+                    <span class="section-number">
+                        02 — FIND YOUR DIRECTION
+                    </span>
+
+                    <h2>
+                        Wear it your <em>way.</em>
+                    </h2>
+
+                </div>
+
+                <a href="upload.html">
+                    Explore styles ↗
+                </a>
+
+            </div>
+
+
+
+            <div class="style-grid">
+
+
+                <div class="style-category large-style">
+
+                    <span class="category-number">
+                        01
+                    </span>
+
+                    <div class="category-icon">
+                        ◌
+                    </div>
+
+                    <div>
+
+                        <span>
+                            CLEAN / SIMPLE
+                        </span>
+
+                        <h3>
+                            Minimal
+                        </h3>
+
+                    </div>
+
+                    <span class="category-arrow">
+                        ↗
+                    </span>
+
+                </div>
+
+
+
+                <div class="style-category">
+
+                    <span class="category-number">
+                        02
+                    </span>
+
+                    <div class="category-icon">
+                        ◇
+                    </div>
+
+                    <div>
+
+                        <span>
+                            REFINED / POLISHED
+                        </span>
+
+                        <h3>
+                            Elegant
+                        </h3>
+
+                    </div>
+
+                    <span class="category-arrow">
+                        ↗
+                    </span>
+
+                </div>
+
+
+
+                <div class="style-category dark-style">
+
+                    <span class="category-number">
+                        03
+                    </span>
+
+                    <div class="category-icon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <span>
+                            BOLD / EXPRESSIVE
+                        </span>
+
+                        <h3>
+                            Street
+                        </h3>
+
+                    </div>
+
+                    <span class="category-arrow">
+                        ↗
+                    </span>
+
+                </div>
+
+
+
+                <div class="style-category">
+
+                    <span class="category-number">
+                        04
+                    </span>
+
+                    <div class="category-icon">
+                        ◇
+                    </div>
+
+                    <div>
+
+                        <span>
+                            TIMELESS / CULTURAL
+                        </span>
+
+                        <h3>
+                            Traditional
+                        </h3>
+
+                    </div>
+
+                    <span class="category-arrow">
+                        ↗
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             FINAL CTA
+        ========================================== -->
+
+        <section class="final-cta">
+
+            <div class="cta-number">
+                03
+            </div>
+
+            <span>
+                READY WHEN YOU ARE
+            </span>
+
+            <h2>
+                Your wardrobe.<br>
+                <em>Reimagined.</em>
+            </h2>
+
+            <p>
+                Start with what you already own.
+            </p>
+
+            <button
+                class="cta-button"
+                onclick="openUpload()">
+
+                Start Styling
+
+                <span>↗</span>
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+
+        <div class="footer-logo">
+            DRESS AURA
+        </div>
+
+        <p>
+            AI Virtual Wardrobe & Personal Styling
+        </p>
+
+        <span>
+            © 2026 DRESS AURA
+        </span>
+
+    </footer>
+
+
+
+    <!-- =========================================
+         EXISTING SCRIPT
+    ========================================== -->
+
+    <script src="script.js"></script>
+
+
+    <!-- =========================================
+         HERO STYLE SLIDER
+    ========================================== -->
+
+    <script>
+
+        const styleDots =
+            document.querySelectorAll(".style-dot");
+
+        const lookTitle =
+            document.getElementById("lookTitle");
+
+        const aiInsight =
+            document.getElementById("aiInsight");
+
+        const occasionText =
+            document.getElementById("occasionText");
+
+        const timeText =
+            document.getElementById("timeText");
+
+
+        const styleSlides = [
+
+            {
+                title: "Everyday Ease",
+
+                insight:
+                    "Balanced neutrals create an effortless everyday look.",
+
+                occasion: "Casual",
+
+                time: "Daytime"
+            },
+
+            {
+                title: "Polished Focus",
+
+                insight:
+                    "Clean proportions and refined pieces create a composed look.",
+
+                occasion: "Office",
+
+                time: "Morning"
+            },
+
+            {
+                title: "After Dark",
+
+                insight:
+                    "Deeper tones and structured pieces create a confident evening direction.",
+
+                occasion: "Evening",
+
+                time: "Night"
+            }
+
+        ];
+
+
+        let currentStyle = 0;
+
+
+        function changeStyle(index) {
+
+            currentStyle = index;
+
+            const style =
+                styleSlides[index];
+
+
+            lookTitle.textContent =
+                style.title;
+
+
+            aiInsight.textContent =
+                style.insight;
+
+
+            occasionText.textContent =
+                style.occasion;
+
+
+            timeText.textContent =
+                style.time;
+
+
+            styleDots.forEach((dot, i) => {
+
+                dot.classList.toggle(
+                    "active",
+                    i === index
+                );
+
+            });
+
+        }
+
+
+        styleDots.forEach((dot, index) => {
+
+            dot.addEventListener(
+                "click",
+                () => changeStyle(index)
+            );
+
+        });
+
+
+        setInterval(() => {
+
+            currentStyle++;
+
+            if (currentStyle >= styleSlides.length) {
+                currentStyle = 0;
+            }
+
+            changeStyle(currentStyle);
+
+        }, 4500);
+
+    </script>
+
+</body>
+
+</html>

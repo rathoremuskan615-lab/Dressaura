@@ -1,0 +1,238 @@
+/* =========================
+   DRESSAURA SIGN UP PAGE
+   ========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F3E4C9;
+    color: #0A2947;
+    min-height: 100vh;
+}
+
+/* Main Container */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+}
+
+/* Left Panel */
+
+.left-panel {
+    width: 50%;
+    background-color: #0A2947;
+    color: #F3E4C9;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 60px;
+    text-align: center;
+}
+
+.left-panel h1 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.left-panel p {
+    max-width: 420px;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Right Panel */
+
+.right-panel {
+    width: 50%;
+    background-color: #F3E4C9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+}
+
+/* Signup Form */
+
+#signupForm {
+    width: 100%;
+    max-width: 430px;
+
+    background-color: #ffffff;
+
+    padding: 40px;
+    border-radius: 15px;
+
+    box-shadow: 0 8px 25px rgba(10, 41, 71, 0.15);
+}
+
+#signupForm h2 {
+    text-align: center;
+    color: #0A2947;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+/* Input Groups */
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #0A2947;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid #D3D4C0;
+    border-radius: 8px;
+
+    font-size: 15px;
+    outline: none;
+
+    background-color: #fafafa;
+}
+
+.input-group input:focus {
+    border-color: #8B5E3C;
+    background-color: #ffffff;
+}
+
+/* Create Account Button */
+
+#signupForm button {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #0A2947;
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#signupForm button:hover {
+    background-color: #8B5E3C;
+}
+
+/* Login Link */
+
+.signup-link {
+    text-align: center;
+
+    margin-top: 20px;
+
+    color: #666;
+    font-size: 14px;
+}
+
+.signup-link a {
+    color: #8B5E3C;
+
+    text-decoration: none;
+
+    font-weight: 600;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+   ========================= */
+
+@media (max-width: 800px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .left-panel,
+    .right-panel {
+        width: 100%;
+    }
+
+    .left-panel {
+        min-height: 35vh;
+        padding: 40px 25px;
+    }
+
+    .left-panel h1 {
+        font-size: 42px;
+    }
+
+    .left-panel p {
+        font-size: 15px;
+    }
+
+    .right-panel {
+        min-height: 65vh;
+        padding: 30px 20px;
+    }
+
+    #signupForm {
+        padding: 30px 25px;
+    }
+}
+/* Password Show / Hide */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 32px !important;
+    padding: 5px !important;
+
+    background: transparent !important;
+    color: #0A2947 !important;
+
+    border: none !important;
+    font-size: 18px !important;
+
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    background: transparent !important;
+    color: #8B5E3C !important;
+}

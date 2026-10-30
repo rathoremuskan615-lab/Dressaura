@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Dressaura</title>
+    <link rel="stylesheet" href="signup.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="left-panel">
+
+            <h1>Dressaura</h1>
+
+            <p>
+                Join Dressaura and discover AI-powered fashion advice
+                tailored to your wardrobe and style.
+            </p>
+
+        </div>
+
+        <div class="right-panel">
+
+            <form id="signupForm">
+
+                <h2>Create Account</h2>
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+
+                    <div class="password-wrapper">
+                        <input type="password" id="signupPassword" placeholder="Create password" required>
+
+                        <button type="button" class="toggle-password" onclick="togglePassword('signupPassword', this)">
+                            👁
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+
+                        <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword', this)">
+                            👁
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit">
+                    Create Account
+                </button>
+
+                <p class="signup-link">
+                    Already have an account?
+                    <a href="login.html">Login</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="auth.js"></script>
+
+</body>
+
+</html>
