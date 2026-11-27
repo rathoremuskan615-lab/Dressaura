@@ -76,7 +76,7 @@ async function analyzeOutfit() {
         // ----------------------------------------
 
         const response = await fetch(
-            "http://localhost:5000/api/analyze",
+            "https://dressaura-backend.onrender.com/api/analyze",
             {
                 method: "POST",
 
@@ -346,7 +346,7 @@ async function askDressauraQuestion() {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/ask",
+            "https://dressaura-backend.onrender.com/api/ask",
             {
                 method: "POST",
 
@@ -481,7 +481,7 @@ document.getElementById("tryonBtn").addEventListener("click", async () => {
   status.textContent = "Generating... this can take up to a minute.";
 
   try {
-    const res = await fetch("http://localhost:5000/api/tryon", {
+    const res = await fetch("https://dressaura-backend.onrender.com/api/tryon", {
       method: "POST",
       body: formData,
     });

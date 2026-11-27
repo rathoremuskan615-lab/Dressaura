@@ -33,7 +33,7 @@ async function loadWardrobe() {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/api/wardrobe/${encodeURIComponent(userId)}`
+            `https://dressaura-backend.onrender.com/api/wardrobe/${encodeURIComponent(userId)}`
         );
 
         const data = await response.json();
@@ -210,7 +210,7 @@ box.addEventListener("click", async function(event) {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/api/wardrobe/${encodeURIComponent(outfitId)}?userId=${encodeURIComponent(userId)}`,
+            `https://dressaura-backend.onrender.com/api/wardrobe/${encodeURIComponent(outfitId)}?userId=${encodeURIComponent(userId)}`,
             {
                 method: "DELETE"
             }
@@ -366,7 +366,7 @@ surpriseBtn.addEventListener("click", async function() {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/api/wardrobe/${encodeURIComponent(userId)}`
+            `https://dressaura-backend.onrender.com/api/wardrobe/${encodeURIComponent(userId)}`
         );
 
         const data = await response.json();

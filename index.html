@@ -843,7 +843,7 @@
                     document.getElementById("garmentDesc").value.trim() || "a garment"
                 );
 
-                const res = await fetch("http://localhost:5000/api/tryon", {
+                const res = await fetch("https://dressaura-backend.onrender.com/api/tryon", {
                     method: "POST",
                     body: formData
                 });

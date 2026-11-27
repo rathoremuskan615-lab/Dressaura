@@ -164,7 +164,7 @@ function selectGender(gender) {
     resultPlaceholder.hidden = false;
 
     try {
-      const res = await fetch("http://localhost:5000/api/tryon", {
+      const res = await fetch("https://dressaura-backend.onrender.com/api/tryon", {
         method: "POST",
         body: formData,
       });

@@ -259,7 +259,7 @@ saveBtn.addEventListener(
             // SEND DATA TO BACKEND
 
             const response = await fetch(
-                "http://localhost:5000/api/wardrobe",
+                "https://dressaura-backend.onrender.com/api/wardrobe",
                 {
 
                     method: "POST",
