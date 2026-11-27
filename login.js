@@ -1,47 +1,41 @@
-function createAccount(){
+const loginForm = document.getElementById("loginForm");
 
+if (loginForm) {
+loginForm.addEventListener("submit", async function (e) {
+e.preventDefault();
 
-let name =
-document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
 
+    try {
+        const response = await fetch("http://localhost:5000/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, password })
+        });
 
+        const data = await response.json();
 
-let email =
-document.getElementById("email").value;
+        if (!response.ok) {
+            alert(data.message || "Login failed.");
+            return;
+        }
 
+        localStorage.setItem("loggedIn", "true");
+        localStorage.setItem("userId", data.user.id);
+        localStorage.setItem("userName", data.user.name);
 
+        alert("Login successful! Welcome to DressAura.");
 
-if(name=="" || email==""){
+        window.location.href = "index.html";
 
-alert("Please fill details");
-
-return;
-
-}
-
-
-
-localStorage.setItem(
-"loggedIn",
-"true"
-);
-
-
-
-localStorage.setItem(
-"userName",
-name
-);
-
-
-
-alert(
-"Welcome to DRESS AURA ✨ Unlimited outfit checks activated"
-);
-
-
-
-window.location.href="index.html";
-
+    } catch (error) {
+        console.error("Login error:", error);
+        alert("Unable to connect to the server.");
+    }
+});
 
 }
+

@@ -1265,3 +1265,42 @@ nav a {
     }
 
 }
+.delete-outfit-btn {
+
+    margin-top: 18px;
+
+    padding: 11px 18px;
+
+    border: 1px solid #b85c5c;
+
+    background: transparent;
+
+    color: #b85c5c;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    transition: 0.3s;
+
+}
+
+.delete-outfit-btn:hover {
+
+    background: #b85c5c;
+
+    color: white;
+
+}
+
+.delete-outfit-btn:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}

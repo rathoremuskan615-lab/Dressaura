@@ -1848,3 +1848,399 @@ footer > span {
     }
 
 }
+/* ===== VIRTUAL TRY-ON ===== */
+
+[hidden] {
+  display: none !important;
+}
+
+.tryon {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 90px 40px;
+  text-align: center;
+}
+
+.tryon-header h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: #0a2a4a;
+  margin-bottom: 12px;
+}
+
+.tryon-header p {
+  color: #5b6b7f;
+  margin-bottom: 44px;
+}
+
+.tryon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.upload-card,
+.result-card {
+  aspect-ratio: 3 / 4;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px dashed #c9b28c;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.result-card {
+  cursor: default;
+  border-style: solid;
+  background: #0a2a4a;
+}
+
+.result-card .upload-placeholder,
+.result-card .upload-placeholder small {
+  color: #f2e2c6;
+}
+
+.upload-card:hover {
+  transform: translateY(-4px);
+  border-color: #0a2a4a;
+  box-shadow: 0 14px 30px rgba(10, 42, 74, 0.15);
+}
+
+.upload-card img,
+.result-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #0a2a4a;
+}
+
+.upload-placeholder strong {
+  font-size: 1.05rem;
+}
+
+.upload-placeholder small {
+  color: #7a8796;
+}
+
+.upload-icon {
+  font-size: 2.4rem;
+}
+
+.tryon-actions {
+  margin-top: 36px;
+}
+
+.tryon-btn {
+  background: #0a2a4a;
+  color: #fff;
+  border: none;
+  padding: 16px 48px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.tryon-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.tryon-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.tryon-status {
+  margin-top: 16px;
+  color: #0a2a4a;
+  min-height: 1.4em;
+}
+
+@media (max-width: 760px) {
+  .tryon {
+    padding: 60px 20px;
+  }
+  .tryon-grid {
+    grid-template-columns: 1fr;
+  }
+  .upload-card,
+  .result-card {
+    aspect-ratio: 4 / 3;
+  }
+}
+/* ===== VIRTUAL TRY-ON: ENHANCED ===== */
+
+.tryon {
+    --navy: #0a2a4a;
+    --navy-2: #123a63;
+    --cream: #faf3e6;
+    --line: rgba(10, 42, 74, .25);
+    padding: 90px 6% 100px;
+    text-align: center;
+}
+
+.tryon [hidden] { display: none !important; }
+
+.tryon .tryon-header h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--navy);
+    margin: 0 0 10px;
+    letter-spacing: -.02em;
+}
+
+.tryon .tryon-header p {
+    color: #5b6b80;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.tryon-tips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tryon-tips li {
+    background: rgba(10, 42, 74, .07);
+    color: var(--navy);
+    font-size: .82rem;
+    padding: 7px 14px;
+    border-radius: 999px;
+}
+
+/* ----- grid and cards ----- */
+
+.tryon .tryon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 44px auto 0;
+    counter-reset: step;
+}
+
+.tryon .upload-card,
+.tryon .result-card {
+    position: relative;
+    counter-increment: step;
+    aspect-ratio: 3 / 4;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.tryon .upload-card {
+    background: var(--cream);
+    border: 2px dashed var(--line);
+    cursor: pointer;
+}
+
+.tryon .upload-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--navy);
+    box-shadow: 0 18px 40px rgba(10, 42, 74, .15);
+}
+
+.tryon .upload-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.tryon .result-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* step badges 01 / 02 / 03 */
+.tryon .upload-card::before,
+.tryon .result-card::before {
+    content: "0" counter(step);
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    z-index: 2;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+}
+
+.tryon .result-card::before {
+    background: #fff;
+    color: var(--navy);
+}
+
+/* ----- placeholders ----- */
+
+.tryon .upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 20px;
+}
+
+.tryon .upload-icon {
+    font-size: 2.2rem;
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(10, 42, 74, .08);
+    margin-bottom: 8px;
+}
+
+.tryon .upload-placeholder strong { color: var(--navy); font-size: 1.05rem; }
+.tryon .upload-placeholder small { color: #7a8798; }
+
+/* ----- result card ----- */
+
+.tryon .result-card {
+    background: linear-gradient(160deg, var(--navy), var(--navy-2));
+    border: none;
+    box-shadow: 0 20px 50px rgba(10, 42, 74, .3);
+}
+
+.tryon .result-card .upload-icon { background: rgba(255, 255, 255, .12); }
+.tryon .result-card .upload-placeholder strong { color: #fff; }
+.tryon .result-card .upload-placeholder small { color: rgba(255, 255, 255, .7); }
+
+.tryon .result-card.loading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .18) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: tryonShimmer 1.4s linear infinite;
+}
+
+@keyframes tryonShimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+}
+
+/* ----- actions ----- */
+
+.tryon .tryon-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 44px;
+}
+
+.tryon .tryon-desc {
+    width: 100%;
+    max-width: 480px;
+    padding: 14px 20px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--cream);
+    font-family: inherit;
+    font-size: .95rem;
+    color: var(--navy);
+    text-align: center;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.tryon .tryon-desc:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 4px rgba(10, 42, 74, .12);
+}
+
+.tryon .tryon-btn {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 15px 44px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+
+.tryon .tryon-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(10, 42, 74, .3);
+}
+
+.tryon .tryon-btn:disabled {
+    opacity: .75;
+    cursor: not-allowed;
+}
+
+.tryon .tryon-btn:disabled::after {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 10px;
+    border: 2px solid rgba(255, 255, 255, .4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    vertical-align: -2px;
+    animation: tryonSpin .7s linear infinite;
+}
+
+@keyframes tryonSpin { to { transform: rotate(360deg); } }
+
+.tryon .tryon-status {
+    min-height: 1.4em;
+    margin: 0;
+    color: #5b6b80;
+    font-size: .9rem;
+}
+
+.tryon .download-btn {
+    display: inline-block;
+    padding: 11px 28px;
+    border-radius: 999px;
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.tryon .download-btn:hover {
+    background: var(--navy);
+    color: #fff;
+}
+
+/* ----- mobile ----- */
+
+@media (max-width: 900px) {
+    .tryon .tryon-grid {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+    }
+}

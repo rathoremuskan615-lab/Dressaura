@@ -70,7 +70,7 @@ if (loginForm) {
         event.preventDefault();
 
         const email = document.getElementById("email").value.trim();
-        const password = document.getElementById("password").value;
+        const password = document.getElementById("loginPassword").value;
 
         try {
 

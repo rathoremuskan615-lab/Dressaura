@@ -2,17 +2,17 @@
    DRESSAURA - UPLOAD CLOTHES
 ===================================================== */
 
+
+// ================= ELEMENTS =================
+
 const imageUpload =
     document.getElementById("imageUpload");
 
 const preview =
     document.getElementById("preview");
 
-const uploadBox =
-    document.getElementById("uploadBox");
-
-const uploadContent =
-    document.getElementById("uploadContent");
+const uploadArea =
+    document.getElementById("uploadArea");
 
 const saveBtn =
     document.getElementById("saveBtn");
@@ -23,14 +23,16 @@ const styleBtn =
 const message =
     document.getElementById("message");
 
+const categoryButtons =
+    document.querySelectorAll(".category-btn");
+
 
 let imageData = "";
 
+let selectedCategory = "";
 
 
-/* =====================================================
-   DISPLAY IMAGE
-===================================================== */
+// ================= DISPLAY IMAGE =================
 
 function displayImage(data) {
 
@@ -40,17 +42,17 @@ function displayImage(data) {
 
     preview.style.display = "block";
 
-    if (uploadContent) {
-        uploadContent.style.display = "none";
-    }
+    uploadArea.classList.add("has-image");
+
+    localStorage.setItem(
+        "uploadedImage",
+        data
+    );
 
 }
 
 
-
-/* =====================================================
-   SELECT IMAGE FROM COMPUTER
-===================================================== */
+// ================= SELECT IMAGE =================
 
 imageUpload.addEventListener(
     "change",
@@ -62,29 +64,23 @@ imageUpload.addEventListener(
             return;
         }
 
-
         if (!file.type.startsWith("image/")) {
 
             message.textContent =
-                "Please select an image file.";
+                "Please select a valid image.";
 
             return;
-
         }
 
-
-        const reader =
-            new FileReader();
-
+        const reader = new FileReader();
 
         reader.onload = function (event) {
 
-            displayImage(
-                event.target.result
-            );
+            displayImage(event.target.result);
+
+            message.textContent = "";
 
         };
-
 
         reader.readAsDataURL(file);
 
@@ -92,10 +88,7 @@ imageUpload.addEventListener(
 );
 
 
-
-/* =====================================================
-   PASTE IMAGE - CTRL + V
-===================================================== */
+// ================= PASTE IMAGE =================
 
 document.addEventListener(
     "paste",
@@ -104,35 +97,29 @@ document.addEventListener(
         const items =
             event.clipboardData.items;
 
-
         for (const item of items) {
 
-            if (
-                item.type.startsWith("image/")
-            ) {
+            if (item.type.startsWith("image/")) {
 
-                const file =
-                    item.getAsFile();
+                const file = item.getAsFile();
 
+                if (!file) {
+                    continue;
+                }
 
-                const reader =
-                    new FileReader();
+                const reader = new FileReader();
 
+                reader.onload = function (event) {
 
-                reader.onload =
-                    function (event) {
+                    displayImage(event.target.result);
 
-                        displayImage(
-                            event.target.result
-                        );
+                    message.textContent = "";
 
-                    };
-
+                };
 
                 reader.readAsDataURL(file);
 
                 break;
-
             }
 
         }
@@ -141,16 +128,7 @@ document.addEventListener(
 );
 
 
-
-/* =====================================================
-   CATEGORY SELECTION
-===================================================== */
-
-const categoryButtons =
-    document.querySelectorAll(
-        ".category-btn"
-    );
-
+// ================= CATEGORY SELECTION =================
 
 categoryButtons.forEach(button => {
 
@@ -160,14 +138,21 @@ categoryButtons.forEach(button => {
 
             categoryButtons.forEach(btn => {
 
-                btn.classList.remove(
-                    "active"
-                );
+                btn.classList.remove("selected");
 
             });
 
+            this.classList.add("selected");
 
-            this.classList.add("active");
+            selectedCategory =
+                this.dataset.category;
+
+            localStorage.setItem(
+                "category",
+                selectedCategory
+            );
+
+            message.textContent = "";
 
         }
     );
@@ -175,10 +160,44 @@ categoryButtons.forEach(button => {
 });
 
 
+// ================= LOAD SAVED DATA =================
 
-/* =====================================================
-   ADD TO MY WARDROBE
-===================================================== */
+const savedImage =
+    localStorage.getItem("uploadedImage");
+
+const savedCategory =
+    localStorage.getItem("category");
+
+
+if (savedImage) {
+
+    displayImage(savedImage);
+
+}
+
+
+if (savedCategory) {
+
+    selectedCategory = savedCategory;
+
+    categoryButtons.forEach(button => {
+
+        if (
+            button.dataset.category === savedCategory
+        ) {
+
+            button.classList.add("selected");
+
+        }
+
+    });
+
+}
+
+
+// =====================================================
+// ADD TO MY WARDROBE
+// =====================================================
 
 saveBtn.addEventListener(
     "click",
@@ -187,18 +206,10 @@ saveBtn.addEventListener(
         message.textContent = "";
 
 
-        /* -----------------------------------------
-           CHECK LOGIN
-        ----------------------------------------- */
+        // CHECK LOGIN
 
         const userId =
             localStorage.getItem("userId");
-
-
-        console.log(
-            "Dressaura userId:",
-            userId
-        );
 
 
         if (!userId) {
@@ -211,10 +222,7 @@ saveBtn.addEventListener(
         }
 
 
-
-        /* -----------------------------------------
-           CHECK IMAGE
-        ----------------------------------------- */
+        // CHECK IMAGE
 
         if (!imageData) {
 
@@ -226,16 +234,7 @@ saveBtn.addEventListener(
         }
 
 
-
-        /* -----------------------------------------
-           CHECK CATEGORY
-        ----------------------------------------- */
-
-        const selectedCategory =
-            document.querySelector(
-                ".category-btn.active"
-            );
-
+        // CHECK CATEGORY
 
         if (!selectedCategory) {
 
@@ -247,121 +246,94 @@ saveBtn.addEventListener(
         }
 
 
-        const category =
-            selectedCategory.dataset.category;
-
-
-        console.log(
-            "Category:",
-            category
-        );
-
-
-
-        /* -----------------------------------------
-           DISABLE BUTTON
-        ----------------------------------------- */
+        // DISABLE BUTTON
 
         saveBtn.disabled = true;
 
-        saveBtn.textContent =
+        saveBtn.querySelector("span").textContent =
             "Saving...";
-
 
 
         try {
 
-            const response =
-                await fetch(
-                    "http://localhost:5000/api/wardrobe",
-                    {
+            // SEND DATA TO BACKEND
 
-                        method: "POST",
+            const response = await fetch(
+                "http://localhost:5000/api/wardrobe",
+                {
 
-                        headers: {
-                            "Content-Type":
-                                "application/json"
-                        },
+                    method: "POST",
 
-                        body: JSON.stringify({
+                    headers: {
 
-                            userId:
-                                userId,
+                        "Content-Type":
+                            "application/json"
 
-                            image:
-                                imageData,
+                    },
 
-                            category:
-                                category
+                    body: JSON.stringify({
 
-                        })
+                        userId: userId,
 
-                    }
-                );
+                        image: imageData,
+
+                        category: selectedCategory
+
+                    })
+
+                }
+            );
 
 
-
-            const data =
-                await response.json();
+            const data = await response.json();
 
 
             console.log(
-                "Save response:",
+                "Dressaura save response:",
                 data
             );
 
 
+            // CHECK RESPONSE
 
-            /* -----------------------------------------
-               SERVER ERROR
-            ----------------------------------------- */
+            if (!response.ok || !data.success) {
 
-            if (!response.ok) {
-
-                message.textContent =
+                throw new Error(
                     data.message ||
-                    "Could not save clothing.";
-
-                saveBtn.disabled = false;
-
-                saveBtn.textContent =
-                    "Add To My Wardrobe";
-
-                return;
+                    "Could not save clothing."
+                );
 
             }
 
 
-
-            /* -----------------------------------------
-               SUCCESS
-            ----------------------------------------- */
+            // SUCCESS
 
             message.textContent =
-                "✓ Added to your wardrobe!";
+                "✓ Outfit successfully added to your wardrobe!";
 
 
-            saveBtn.textContent =
+            saveBtn.querySelector("span").textContent =
                 "Added ✓";
 
 
-            /*
-             * Give the database a moment,
-             * then open wardrobe.
-             */
+            // CLEAR TEMPORARY UPLOAD DATA
 
-            setTimeout(
-                function () {
+            localStorage.removeItem("uploadedImage");
 
-                    window.location.href =
-                        "wardrobe.html";
+            localStorage.removeItem("category");
 
-                },
-                700
-            );
+
+            // OPEN WARDROBE
+
+            setTimeout(function () {
+
+                window.location.href =
+                    "wardrobe.html";
+
+            }, 1000);
+
 
         }
-
 
         catch (error) {
 
@@ -372,13 +344,14 @@ saveBtn.addEventListener(
 
 
             message.textContent =
+                error.message ||
                 "Could not connect to Dressaura backend.";
 
 
             saveBtn.disabled = false;
 
-            saveBtn.textContent =
-                "Add To My Wardrobe";
+            saveBtn.querySelector("span").textContent =
+                "Add to My Wardrobe";
 
         }
 
@@ -386,10 +359,9 @@ saveBtn.addEventListener(
 );
 
 
-
-/* =====================================================
-   ASK DRESSAURA
-===================================================== */
+// =====================================================
+// ASK DRESSAURA
+// =====================================================
 
 styleBtn.addEventListener(
     "click",
@@ -405,12 +377,6 @@ styleBtn.addEventListener(
         }
 
 
-        const selectedCategory =
-            document.querySelector(
-                ".category-btn.active"
-            );
-
-
         if (!selectedCategory) {
 
             message.textContent =
@@ -421,14 +387,6 @@ styleBtn.addEventListener(
         }
 
 
-        const category =
-            selectedCategory.dataset.category;
-
-
-        /* -----------------------------------------
-           SAVE FOR OCCASION PAGE
-        ----------------------------------------- */
-
         localStorage.setItem(
             "uploadedImage",
             imageData
@@ -437,7 +395,7 @@ styleBtn.addEventListener(
 
         localStorage.setItem(
             "category",
-            category
+            selectedCategory
         );
 
 
@@ -445,4 +403,9 @@ styleBtn.addEventListener(
             "occasion.html";
 
     }
+);
+
+
+console.log(
+    "Dressaura Upload JavaScript Connected Successfully!"
 );

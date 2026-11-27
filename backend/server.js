@@ -2,13 +2,17 @@ require("dotenv").config();
 
 const { GoogleGenAI } = require("@google/genai");
 const express = require("express");
+const multer = require("multer");
+const upload = multer({ storage: multer.memoryStorage() });
 const cors = require("cors");
 
 const db = require("./database/db");
 
 const app = express();
+const path = require("path");
+app.use(express.static(path.join(__dirname, "..")));
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 
 // ========================================
@@ -44,7 +48,61 @@ app.get("/", (req, res) => {
     });
 
 });
+// ========================================
+// VIRTUAL TRY-ON
+// ========================================
 
+app.post(
+  "/api/tryon",
+  upload.fields([{ name: "person" }, { name: "garment" }]),
+  async (req, res) => {
+    try {
+      const { Client, handle_file } = await import("@gradio/client");
+      const client = await Client.connect("yisol/IDM-VTON", {
+        hf_token: process.env.HF_TOKEN,
+      });
+
+      const personFile = req.files.person[0];
+      const garmentFile = req.files.garment[0];
+
+      const result = await client.predict("/tryon", {
+        dict: {
+          background: handle_file(
+            new Blob([personFile.buffer], { type: personFile.mimetype })
+          ),
+          layers: [],
+          composite: null,
+        },
+        garm_img: handle_file(
+          new Blob([garmentFile.buffer], { type: garmentFile.mimetype })
+        ),
+        garment_des: req.body.description || "a garment",
+        is_checked: true,
+        is_checked_crop: false,
+        denoise_steps: 30,
+        seed: 42,
+      });
+
+      console.log("TRY-ON RESULT:", JSON.stringify(result.data, null, 2));
+
+      const first = result.data[0];
+      const imageUrl = first?.url || first?.path || first;
+
+      if (!imageUrl || typeof imageUrl !== "string") {
+        return res.status(500).json({ error: "The model returned no image." });
+      }
+
+      res.json({ imageUrl });
+        } catch (err) {
+      console.error("TRY-ON ERROR:", err);
+      const reason =
+        err?.message ||
+        err?.detail ||
+        (typeof err === "string" ? err : JSON.stringify(err));
+      res.status(500).json({ error: "Try-on failed: " + reason });
+    }
+  }
+);
 
 // ========================================
 // SIGNUP
@@ -390,7 +448,6 @@ app.get(
 
     }
 );
-
 
 // ========================================
 // TEST GEMINI CONNECTION
@@ -956,7 +1013,30 @@ INSTRUCTIONS:
     }
 );
 
+// TEST WARDROBE DATABASE
+app.get("/api/test-wardrobe", (req, res) => {
+    try {
+        const items = db.prepare(`
+            SELECT id, user_id, category, created_at
+            FROM wardrobe
+        `).all();
 
+        console.log("Database wardrobe records:", items);
+
+        res.json({
+            success: true,
+            total: items.length,
+            items: items
+        });
+
+    } catch (error) {
+        console.error("Database test error:", error);
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+});
 // ========================================
 // START SERVER
 // ========================================
@@ -971,3 +1051,50 @@ app.listen(
 
     }
 );
+// ========================================
+// DELETE OUTFIT FROM WARDROBE
+// ========================================
+
+app.delete("/api/wardrobe/:id", (req, res) => {
+
+    const outfitId = req.params.id;
+    const userId = req.query.userId;
+
+    if (!userId) {
+        return res.status(400).json({
+            success: false,
+            message: "User ID is required."
+        });
+    }
+
+    try {
+
+        const result = db.prepare(`
+            DELETE FROM wardrobe
+            WHERE id = ? AND user_id = ?
+        `).run(outfitId, userId);
+
+        if (result.changes === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Outfit not found."
+            });
+        }
+
+        res.json({
+            success: true,
+            message: "Outfit deleted successfully!"
+        });
+
+    } catch (error) {
+
+        console.error("Delete outfit error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Could not delete outfit."
+        });
+
+    }
+
+}); 

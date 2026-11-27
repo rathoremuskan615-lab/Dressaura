@@ -460,3 +460,40 @@ chatInput.addEventListener(
 
     }
 );
+document.getElementById("tryonBtn").addEventListener("click", async () => {
+  const person = document.getElementById("personPhoto").files[0];
+  const garment = document.getElementById("garmentPhoto").files[0];
+  const status = document.getElementById("tryonStatus");
+  const img = document.getElementById("tryonResult");
+  const btn = document.getElementById("tryonBtn");
+
+  if (!person || !garment) {
+    status.textContent = "Please choose both photos.";
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("person", person);
+  formData.append("garment", garment);
+
+  btn.disabled = true;
+  img.style.display = "none";
+  status.textContent = "Generating... this can take up to a minute.";
+
+  try {
+    const res = await fetch("http://localhost:5000/api/tryon", {
+      method: "POST",
+      body: formData,
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+
+    img.src = data.imageUrl;
+    img.style.display = "block";
+    status.textContent = "";
+  } catch (e) {
+    status.textContent = e.message || "Something went wrong.";
+  } finally {
+    btn.disabled = false;
+  }
+});

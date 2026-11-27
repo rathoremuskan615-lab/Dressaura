@@ -88,9 +88,7 @@
 
                 <div class="hero-actions">
 
-                    <button
-                        class="primary-btn"
-                        onclick="openUpload()">
+                    <button class="primary-btn" onclick="openUpload()">
 
                         Build My Look
 
@@ -323,7 +321,57 @@
 
         </section>
 
+        <section class="tryon">
+            <div class="tryon-header">
+                <h2>Virtual Try-On</h2>
+                <p>Upload your photo and an outfit, and see how it looks on you.</p>
+                <ul class="tryon-tips">
+                    <li>📸 Front-facing photo</li>
+                    <li>🧍 Arms slightly away from body</li>
+                    <li>🧥 Outfit on a plain background</li>
+                </ul>
+            </div>
 
+            <div class="tryon-grid">
+                <label class="upload-card" for="personPhoto">
+                    <input type="file" id="personPhoto" accept="image/*" hidden>
+                    <img id="personPreview" alt="" hidden>
+                    <div class="upload-placeholder" id="personPlaceholder">
+                        <span class="upload-icon">📷</span>
+                        <strong>Your photo</strong>
+                        <small>Clear, front-facing</small>
+                    </div>
+                </label>
+
+                <label class="upload-card" for="garmentPhoto">
+                    <input type="file" id="garmentPhoto" accept="image/*" hidden>
+                    <img id="garmentPreview" alt="" hidden>
+                    <div class="upload-placeholder" id="garmentPlaceholder">
+                        <span class="upload-icon">👗</span>
+                        <strong>Outfit photo</strong>
+                        <small>Plain background works best</small>
+                    </div>
+                </label>
+
+                <div class="result-card" id="resultCard">
+                    <img id="tryonResult" alt="Try-on result" hidden>
+                    <div class="upload-placeholder" id="resultPlaceholder">
+                        <span class="upload-icon">✨</span>
+                        <strong>Your result</strong>
+                        <small>Appears here</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tryon-actions">
+                <input type="text" id="garmentDesc" class="tryon-desc"
+                    placeholder="Describe the outfit, e.g. green and beige plaid flannel shirt">
+                <button type="button" id="tryonBtn" class="tryon-btn">Try it on</button>
+                <p id="tryonStatus" class="tryon-status"></p>
+                <a id="downloadBtn" class="download-btn" href="#" target="_blank" download="dress-aura-tryon.png"
+                    hidden>⬇ Save result</a>
+            </div>
+        </section>
 
         <!-- =========================================
              STYLE STRIP
@@ -365,9 +413,7 @@
              HOW IT WORKS
         ========================================== -->
 
-        <section
-            class="how-section"
-            id="how-it-works">
+        <section class="how-section" id="how-it-works">
 
 
             <div class="section-heading">
@@ -686,9 +732,7 @@
                 Start with what you already own.
             </p>
 
-            <button
-                class="cta-button"
-                onclick="openUpload()">
+            <button class="cta-button" onclick="openUpload()">
 
                 Start Styling
 
@@ -722,8 +766,6 @@
 
     </footer>
 
-
-
     <!-- =========================================
          EXISTING SCRIPT
     ========================================== -->
@@ -734,126 +776,148 @@
     <!-- =========================================
          HERO STYLE SLIDER
     ========================================== -->
+    <!-- =========================================
+         VIRTUAL TRY-ON SCRIPT
+    ========================================== -->
 
     <script>
 
-        const styleDots =
-            document.querySelectorAll(".style-dot");
+        const tryonBtn = document.getElementById("tryonBtn");
+        const tryonStatus = document.getElementById("tryonStatus");
+        const tryonResult = document.getElementById("tryonResult");
+        const resultPlaceholder = document.getElementById("resultPlaceholder");
 
-        const lookTitle =
-            document.getElementById("lookTitle");
+        function setupPreview(inputId, imgId, placeholderId) {
+            const input = document.getElementById(inputId);
+            const img = document.getElementById(imgId);
+            const placeholder = document.getElementById(placeholderId);
 
-        const aiInsight =
-            document.getElementById("aiInsight");
-
-        const occasionText =
-            document.getElementById("occasionText");
-
-        const timeText =
-            document.getElementById("timeText");
-
-
-        const styleSlides = [
-
-            {
-                title: "Everyday Ease",
-
-                insight:
-                    "Balanced neutrals create an effortless everyday look.",
-
-                occasion: "Casual",
-
-                time: "Daytime"
-            },
-
-            {
-                title: "Polished Focus",
-
-                insight:
-                    "Clean proportions and refined pieces create a composed look.",
-
-                occasion: "Office",
-
-                time: "Morning"
-            },
-
-            {
-                title: "After Dark",
-
-                insight:
-                    "Deeper tones and structured pieces create a confident evening direction.",
-
-                occasion: "Evening",
-
-                time: "Night"
-            }
-
-        ];
-
-
-        let currentStyle = 0;
-
-
-        function changeStyle(index) {
-
-            currentStyle = index;
-
-            const style =
-                styleSlides[index];
-
-
-            lookTitle.textContent =
-                style.title;
-
-
-            aiInsight.textContent =
-                style.insight;
-
-
-            occasionText.textContent =
-                style.occasion;
-
-
-            timeText.textContent =
-                style.time;
-
-
-            styleDots.forEach((dot, i) => {
-
-                dot.classList.toggle(
-                    "active",
-                    i === index
-                );
-
+            input.addEventListener("change", () => {
+                const file = input.files[0];
+                if (!file) return;
+                img.src = URL.createObjectURL(file);
+                img.hidden = false;
+                placeholder.hidden = true;
             });
-
         }
 
+        setupPreview("personPhoto", "personPreview", "personPlaceholder");
+        setupPreview("garmentPhoto", "garmentPreview", "garmentPlaceholder");
 
-        styleDots.forEach((dot, index) => {
+        // Fills transparent areas with white and shrinks big photos
+        async function flattenToWhite(file, maxSize = 1024) {
+            const img = await createImageBitmap(file);
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            return new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.92));
+        }
 
-            dot.addEventListener(
-                "click",
-                () => changeStyle(index)
-            );
+        tryonBtn.addEventListener("click", async () => {
 
+            const person = document.getElementById("personPhoto").files[0];
+            const garment = document.getElementById("garmentPhoto").files[0];
+
+            if (!person || !garment) {
+                tryonStatus.textContent = "Please add both photos first.";
+                return;
+            }
+
+            tryonBtn.disabled = true;
+            tryonBtn.textContent = "Generating...";
+            tryonStatus.textContent = "This can take up to a minute. Please wait.";
+            tryonResult.hidden = true;
+            resultPlaceholder.hidden = false;
+
+            try {
+                const formData = new FormData();
+                formData.append("person", await flattenToWhite(person), "person.jpg");
+                formData.append("garment", await flattenToWhite(garment), "garment.jpg");
+                formData.append(
+                    "description",
+                    document.getElementById("garmentDesc").value.trim() || "a garment"
+                );
+
+                const res = await fetch("http://localhost:5000/api/tryon", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await res.json();
+                console.log("Try-on response:", data);
+
+                if (!res.ok) throw new Error(data.error);
+
+                let src = data.imageUrl || data.image || data.url || data.result;
+                if (!src) throw new Error("Server returned no image. Check the backend.");
+
+                if (!src.startsWith("http") && !src.startsWith("data:")) {
+                    src = "data:image/png;base64," + src;
+                }
+
+                tryonResult.src = src;
+                tryonResult.hidden = false;
+                resultPlaceholder.hidden = true;
+                tryonStatus.textContent = "";
+
+            } catch (e) {
+                console.error("Try-on error:", e);
+                tryonStatus.textContent =
+                    e.message === "Failed to fetch"
+                        ? "Can't reach the server. Make sure the backend is running on port 5000."
+                        : (e.message || "Something went wrong. Please try again.");
+            } finally {
+                tryonBtn.disabled = false;
+                tryonBtn.textContent = "Try it on";
+            }
         });
 
 
+        // ===== HERO STYLE SLIDER =====
+
+        const styleDots = document.querySelectorAll(".style-dot");
+        const lookTitle = document.getElementById("lookTitle");
+        const aiInsight = document.getElementById("aiInsight");
+        const occasionText = document.getElementById("occasionText");
+        const timeText = document.getElementById("timeText");
+
+        const styleSlides = [
+            { title: "Everyday Ease", insight: "Balanced neutrals create an effortless everyday look.", occasion: "Casual", time: "Daytime" },
+            { title: "Polished Focus", insight: "Clean proportions and refined pieces create a composed look.", occasion: "Office", time: "Morning" },
+            { title: "After Dark", insight: "Deeper tones and structured pieces create a confident evening direction.", occasion: "Evening", time: "Night" }
+        ];
+
+        let currentStyle = 0;
+
+        function changeStyle(index) {
+            currentStyle = index;
+            const s = styleSlides[index];
+            lookTitle.textContent = s.title;
+            aiInsight.textContent = s.insight;
+            occasionText.textContent = s.occasion;
+            timeText.textContent = s.time;
+            styleDots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+        }
+
+        styleDots.forEach((dot, index) => {
+            dot.addEventListener("click", () => changeStyle(index));
+        });
+
         setInterval(() => {
-
-            currentStyle++;
-
-            if (currentStyle >= styleSlides.length) {
-                currentStyle = 0;
-            }
-
+            currentStyle = (currentStyle + 1) % styleSlides.length;
             changeStyle(currentStyle);
-
         }, 4500);
 
     </script>
 
+</body>
+
+</html>
 </body>
 
 </html>
