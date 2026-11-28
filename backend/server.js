@@ -493,161 +493,200 @@ app.get("/api/test-gemini", async (req, res) => {
 // AI OUTFIT ANALYSIS - GEMINI
 // ========================================
 
+// ==========================================
+// DRESSAURA — AI OUTFIT ANALYSIS
+// ==========================================
+
 app.post("/api/analyze", async (req, res) => {
-
-    const {
-        image,
-        category,
-        skinTone,
-        time,
-        occasion,
-        style
-    } = req.body;
-
-    if (!image) {
-        return res.status(400).json({
-            success: false,
-            message: "No image received."
-        });
-    }
 
     try {
 
-        console.log("Sending outfit to Gemini...");
+        const {
+            image,
+            category,
+            skinTone,
+            time,
+            occasion,
+            style
+        } = req.body;
 
-        // Extract image information
+
+        // 1. VALIDATE IMAGE
+
+        if (!image) {
+
+            return res.status(400).json({
+                success: false,
+                message: "Please upload an outfit image."
+            });
+
+        }
+
+
+        // 2. EXTRACT IMAGE DATA
+
         const matches = image.match(
-            /^data:(.+);base64,(.+)$/
+            /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/
         );
 
         if (!matches) {
+
             return res.status(400).json({
                 success: false,
                 message: "Invalid image format."
             });
+
         }
 
         const mimeType = matches[1];
         const base64Image = matches[2];
 
-        // Gemini prompt
+
+        // 3. CREATE AI PROMPT
+
         const prompt = `
-You are Dressaura, an AI fashion stylist.
+You are Dressaura, an expert AI fashion stylist.
 
-Analyze the uploaded clothing/outfit image and provide practical,
-honest styling advice.
+Analyze the uploaded clothing item carefully.
 
-User information:
+USER PREFERENCES:
 
-Skin tone / undertone:
-${skinTone || "Not provided"}
+Category: ${category || "Not specified"}
+Skin Tone: ${skinTone || "Not specified"}
+Time: ${time || "Not specified"}
+Occasion: ${occasion || "Not specified"}
+Preferred Style: ${style || "Not specified"}
 
-Time:
-${time || "Not provided"}
+IMPORTANT INSTRUCTIONS:
 
-Occasion:
-${occasion || "Not provided"}
+1. Examine the actual clothing visible in the image.
+2. Give an honest and realistic fashion assessment.
+3. Consider color coordination, design, fit (only if visible), fabric appearance and styling.
+4. Consider the user's skin tone and selected occasion where relevant.
+5. Do not invent clothing details that cannot be seen.
+6. Do not give generic praise.
+7. Provide a clear overall verdict.
+8. If the image is unclear, mention that limitation.
 
-Preferred style:
-${style || "Not provided"}
-
-Clothing category:
-${category || "Not provided"}
-
-Analyze:
-
-1. Whether the outfit is suitable for the selected occasion.
-2. Whether the colors work well together.
-3. Whether the outfit is appropriate for the selected time.
-4. Whether it matches the selected style.
-5. What could be improved.
-
-Do not judge attractiveness.
-Do not judge body shape.
-Do not give a percentage score.
-
-Return ONLY valid JSON.
+RETURN ONLY VALID JSON.
 
 Use exactly this structure:
 
 {
-    "verdict": "Short overall recommendation",
-    "why": "Explain the reasoning in 2-4 sentences.",
-    "bestFor": [
-        "situation 1",
-        "situation 2",
-        "situation 3"
-    ],
-    "notFor": [
-        "situation 1",
-        "situation 2"
-    ],
-    "suggestions": [
-        "styling suggestion 1",
-        "styling suggestion 2",
-        "styling suggestion 3"
-    ]
+  "verdict": "Overall outfit verdict in 2-3 sentences",
+  "rating": "A score out of 10",
+  "why": "Detailed explanation of the outfit analysis",
+  "bestFor": [
+    "Suitable occasion 1",
+    "Suitable occasion 2",
+    "Suitable occasion 3"
+  ],
+  "notFor": [
+    "Less suitable occasion 1",
+    "Less suitable occasion 2"
+  ],
+  "suggestions": [
+    "Practical styling suggestion 1",
+    "Practical styling suggestion 2",
+    "Practical styling suggestion 3"
+  ]
 }
 `;
 
-        // Send image and prompt to Gemini
+
+        // 4. SEND IMAGE TO GEMINI
+
         const response = await ai.models.generateContent({
 
             model: "gemini-3.5-flash-lite",
 
             contents: [
+
                 {
                     inlineData: {
                         mimeType: mimeType,
                         data: base64Image
                     }
                 },
+
                 {
                     text: prompt
                 }
+
             ]
+
         });
 
-        // Get Gemini response
-        let resultText = response.text.trim();
 
-        console.log("Gemini raw response:");
-        console.log(resultText);
+        // 5. EXTRACT AI RESPONSE
 
-        // Remove Markdown code fences
+        let resultText = response.text;
+
+        if (!resultText) {
+
+            throw new Error("Gemini returned an empty response.");
+
+        }
+
+        resultText = resultText.trim();
+
+
+        // Remove Markdown code fences if present
+
         resultText = resultText
             .replace(/^```json\s*/i, "")
             .replace(/^```\s*/i, "")
-            .replace(/\s*```$/i, "")
-            .trim();
+            .replace(/\s*```$/, "");
 
-        // Convert JSON text
+
+        // 6. CONVERT RESPONSE INTO JSON
+
         const result = JSON.parse(resultText);
 
-        console.log("Gemini outfit analysis successful.");
+
+        // 7. VALIDATE REQUIRED FIELDS
+
+        if (
+            !result.verdict ||
+            !result.why ||
+            !Array.isArray(result.bestFor) ||
+            !Array.isArray(result.notFor) ||
+            !Array.isArray(result.suggestions)
+        ) {
+
+            throw new Error("Gemini returned an incomplete analysis.");
+
+        }
+
+
+        // 8. SEND RESULT TO FRONTEND
 
         res.json({
+
             success: true,
+
             result: result
+
         });
+
 
     } catch (error) {
 
-        console.error("Gemini outfit analysis error:", error);
+        console.error("DRESSAURA AI ANALYSIS ERROR:", error);
 
         res.status(500).json({
+
             success: false,
-            message: "Gemini could not analyze the outfit.",
+
+            message: "Dressaura could not analyze this outfit.",
+
             error: error.message
+
         });
+
     }
+
 });
-
-
-// ========================================
-// ASK DRESSAURA - FOLLOW-UP AI CHAT
-// ========================================
-
 app.post("/api/ask", async (req, res) => {
 
     const {
