@@ -11,14 +11,15 @@
 
     <link rel="stylesheet" href="suggestion.css">
 
-</head>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
+</head>
 
 <body>
 
-    <!-- ========================================
-         HEADER
-    ========================================= -->
+    <!-- HEADER -->
 
     <header>
 
@@ -27,24 +28,16 @@
             <span>AI STYLE</span>
         </div>
 
-
         <nav>
-
             <a href="index.html">Home</a>
-
             <a href="wardrobe.html">Wardrobe</a>
-
             <a href="upload.html">Upload</a>
-
         </nav>
 
     </header>
 
 
-
-    <!-- ========================================
-         MAIN
-    ========================================= -->
+    <!-- MAIN CONTENT -->
 
     <main class="container">
 
@@ -57,9 +50,7 @@
                 PERSONAL STYLE ANALYSIS
             </p>
 
-            <h2>
-                Your AI Style Report
-            </h2>
+            <h2>Your AI Style Report</h2>
 
             <p class="intro-text">
                 Dressaura has analyzed your outfit and prepared
@@ -69,15 +60,9 @@
         </section>
 
 
-
-        <!-- ========================================
-             HERO / OUTFIT + VERDICT
-        ========================================= -->
+        <!-- OUTFIT + VERDICT -->
 
         <section class="hero-section">
-
-
-            <!-- OUTFIT IMAGE -->
 
             <div class="outfit-card">
 
@@ -87,15 +72,15 @@
 
                 <div class="image-wrapper">
 
-                    <img id="previewImage" src="" alt="Uploaded Outfit">
+                    <img
+                        id="previewImage"
+                        src=""
+                        alt="Uploaded Outfit">
 
                 </div>
 
             </div>
 
-
-
-            <!-- VERDICT -->
 
             <div class="verdict-card">
 
@@ -103,21 +88,20 @@
                     DRESSAURA'S TAKE
                 </div>
 
-                <h3>
-                    Overall Verdict
-                </h3>
+                <h3>Overall Verdict</h3>
 
-                <p id="verdict" class="verdict-text"></p>
+                <p id="verdict" class="verdict-text">
+                    Analyzing your outfit...
+                </p>
+
+                <p id="rating" class="rating"></p>
 
             </div>
 
         </section>
 
 
-
-        <!-- ========================================
-             WHY IT WORKS
-        ========================================= -->
+        <!-- WHY IT WORKS -->
 
         <section class="analysis-card">
 
@@ -131,21 +115,18 @@
                     THE REASONING
                 </p>
 
-                <h3>
-                    Why does it work?
-                </h3>
+                <h3>Why does it work?</h3>
 
-                <p id="why"></p>
+                <p id="why">
+                    Your outfit analysis will appear here.
+                </p>
 
             </div>
 
         </section>
 
 
-
-        <!-- ========================================
-             BEST FOR / NOT FOR
-        ========================================= -->
+        <!-- BEST FOR / NOT FOR -->
 
         <section class="two-column">
 
@@ -156,9 +137,7 @@
 
                 <div class="card-top">
 
-                    <span class="list-icon">
-                        ✓
-                    </span>
+                    <span class="list-icon">✓</span>
 
                     <div>
 
@@ -166,19 +145,15 @@
                             OCCASIONS
                         </p>
 
-                        <h3>
-                            Best For
-                        </h3>
+                        <h3>Best For</h3>
 
                     </div>
 
                 </div>
 
-
                 <ul id="bestFor"></ul>
 
             </div>
-
 
 
             <!-- NOT RECOMMENDED -->
@@ -187,9 +162,7 @@
 
                 <div class="card-top">
 
-                    <span class="list-icon">
-                        ×
-                    </span>
+                    <span class="list-icon">×</span>
 
                     <div>
 
@@ -197,14 +170,11 @@
                             CONSIDER A DIFFERENT LOOK
                         </p>
 
-                        <h3>
-                            Not Recommended For
-                        </h3>
+                        <h3>Not Recommended For</h3>
 
                     </div>
 
                 </div>
-
 
                 <ul id="notFor"></ul>
 
@@ -213,10 +183,7 @@
         </section>
 
 
-
-        <!-- ========================================
-             STYLING SUGGESTIONS
-        ========================================= -->
+        <!-- STYLING SUGGESTIONS -->
 
         <section class="suggestions-card">
 
@@ -228,28 +195,20 @@
                         DRESSAURA EDIT
                     </p>
 
-                    <h3>
-                        Style It Better
-                    </h3>
+                    <h3>Style It Better</h3>
 
                 </div>
 
-                <span class="sparkle">
-                    ✦
-                </span>
+                <span class="sparkle">✦</span>
 
             </div>
-
 
             <ul id="suggestions"></ul>
 
         </section>
 
 
-
-        <!-- ========================================
-     ASK DRESSAURA
-========================================= -->
+        <!-- ASK DRESSAURA -->
 
         <section class="chat-card">
 
@@ -259,9 +218,7 @@
                     CONTINUE STYLING
                 </p>
 
-                <h3>
-                    Ask Dressaura
-                </h3>
+                <h3>Ask Dressaura</h3>
 
                 <p>
                     Have a question about this outfit?
@@ -273,12 +230,17 @@
 
             <div class="chat-area">
 
-                <div id="chatMessages" class="chat-messages"></div>
-
+                <div
+                    id="chatMessages"
+                    class="chat-messages">
+                </div>
 
                 <div class="chat-box">
 
-                    <input type="text" id="chatInput" placeholder="Ask anything about this outfit..."
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Ask anything about this outfit..."
                         autocomplete="off">
 
                     <button type="button" id="askButton">
@@ -291,13 +253,12 @@
 
         </section>
 
-        <!-- ========================================
-             SAVE
-        ========================================= -->
+
+        <!-- SAVE TO WARDROBE -->
 
         <div class="save-section">
 
-            <button id="save">
+            <button type="button" id="save">
 
                 <span>♡</span>
 
@@ -313,3 +274,12 @@
 
 
     </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="suggestion.js"></script>
+
+</body>
+
+</html>

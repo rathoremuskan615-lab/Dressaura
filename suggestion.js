@@ -1,40 +1,129 @@
 // ========================================
+// DRESSAURA — AI STYLE REPORT
+// ========================================
+
+
+// ========================================
+// CONFIGURATION
+// ========================================
+
+const API = "https://dressaura-backend.onrender.com";
+
+
+// ========================================
 // GET DATA FROM LOCAL STORAGE
 // ========================================
 
 const image = localStorage.getItem("uploadedImage") || "";
-
-const category =
-    localStorage.getItem("category") || "";
-
-const skinTone =
-    localStorage.getItem("skinTone") || "";
-
-const time =
-    localStorage.getItem("time") || "";
-
-const occasion =
-    localStorage.getItem("occasion") || "";
-
-const style =
-    localStorage.getItem("style") || "";
+const category = localStorage.getItem("category") || "";
+const skinTone = localStorage.getItem("skinTone") || "";
+const time = localStorage.getItem("time") || "";
+const occasion = localStorage.getItem("occasion") || "";
+const style = localStorage.getItem("style") || "";
 
 
 // ========================================
-// SHOW UPLOADED IMAGE
+// GET HTML ELEMENTS
 // ========================================
 
-const previewImage =
-    document.getElementById("previewImage");
+const previewImage = document.getElementById("previewImage");
+const verdict = document.getElementById("verdict");
+const rating = document.getElementById("rating");
+const why = document.getElementById("why");
 
-if (image) {
+const bestFor = document.getElementById("bestFor");
+const notFor = document.getElementById("notFor");
+const suggestions = document.getElementById("suggestions");
+
+const saveButton = document.getElementById("save");
+
+const chatInput = document.getElementById("chatInput");
+const askButton = document.getElementById("askButton");
+const chatMessages = document.getElementById("chatMessages");
+
+
+// ========================================
+// DISPLAY IMAGE
+// ========================================
+
+if (image && previewImage) {
 
     previewImage.src = image;
 
-} else {
+} else if (verdict) {
 
-    document.getElementById("verdict").innerHTML =
-        "No outfit image was found.";
+    verdict.textContent = "No outfit image was found.";
+
+}
+
+
+// ========================================
+// HELPER: DISPLAY LIST
+// ========================================
+
+function displayList(element, items) {
+
+    if (!element) return;
+
+    element.replaceChildren();
+
+    if (!Array.isArray(items) || items.length === 0) {
+
+        const li = document.createElement("li");
+
+        li.textContent = "No information available.";
+
+        element.appendChild(li);
+
+        return;
+    }
+
+    items.forEach(item => {
+
+        const li = document.createElement("li");
+
+        li.textContent = String(item);
+
+        element.appendChild(li);
+
+    });
+
+}
+
+
+// ========================================
+// HELPER: READ BACKEND RESPONSE
+// ========================================
+
+async function readResponse(response) {
+
+    const text = await response.text();
+
+    let data;
+
+    try {
+
+        data = JSON.parse(text);
+
+    } catch {
+
+        throw new Error(
+            "The backend returned an invalid response."
+        );
+
+    }
+
+    if (!response.ok) {
+
+        throw new Error(
+            data.error ||
+            data.message ||
+            `Request failed with status ${response.status}`
+        );
+
+    }
+
+    return data;
 
 }
 
@@ -47,37 +136,190 @@ async function analyzeOutfit() {
 
     try {
 
-        document.getElementById("verdict").innerHTML =
+        verdict.textContent =
             "Dressaura is analyzing your outfit...";
 
-        document.getElementById("why").innerHTML =
+        why.textContent =
             "Please wait while Gemini analyzes your outfit.";
 
-        document.getElementById("bestFor").innerHTML = "";
-        document.getElementById("notFor").innerHTML = "";
-        document.getElementById("suggestions").innerHTML = "";
+        if (rating) rating.textContent = "";
+
+        displayList(bestFor, []);
+        displayList(notFor, []);
+        displayList(suggestions, []);
 
 
-        // ----------------------------------------
         // CHECK IMAGE
-        // ----------------------------------------
 
-        if (!image || !image.startsWith("data:image")) {
+        if (!image || !image.startsWith("data:image/")) {
 
             throw new Error(
-                "The uploaded clothing image is missing or invalid."
+                "Uploaded outfit image is missing or invalid."
             );
 
         }
 
 
-        // ----------------------------------------
-        // SEND DATA TO BACKEND
-        // ----------------------------------------
+        // SEND REQUEST
 
-        const response = await fetch(
-            "https://dressaura-backend.onrender.com/api/analyze",
-            {
+        const response = await fetch(`${API}/api/analyze`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                image: image,
+                category: category,
+                skinTone: skinTone,
+                time: time,
+                occasion: occasion,
+                style: style
+
+            })
+
+        });
+
+
+        // GET RESPONSE
+
+        const data = await readResponse(response);
+
+        console.log("Dressaura Analysis Response:", data);
+
+
+        if (!data.success || !data.result) {
+
+            throw new Error(
+                data.message || "AI analysis was unsuccessful."
+            );
+
+        }
+
+
+        const result = data.result;
+
+
+        // DISPLAY OVERALL VERDICT
+
+        verdict.textContent =
+            result.verdict || "No verdict received.";
+
+
+        // DISPLAY RATING
+
+        if (rating) {
+
+            rating.textContent = result.rating
+                ? `Style Rating: ${result.rating}`
+                : "";
+
+        }
+
+
+        // DISPLAY EXPLANATION
+
+        why.textContent =
+            result.why || "No explanation received.";
+
+
+        // DISPLAY SUITABLE OCCASIONS
+
+        displayList(bestFor, result.bestFor);
+
+
+        // DISPLAY UNSUITABLE OCCASIONS
+
+        displayList(notFor, result.notFor);
+
+
+        // DISPLAY SUGGESTIONS
+
+        displayList(suggestions, result.suggestions);
+
+
+        console.log("Dressaura AI Analysis Completed.");
+
+    }
+
+    catch (error) {
+
+        console.error("AI Analysis Error:", error);
+
+        verdict.textContent =
+            "Unable to analyze your outfit.";
+
+        why.textContent =
+            error.message || "Something went wrong.";
+
+    }
+
+}
+
+
+// ========================================
+// START ANALYSIS
+// ========================================
+
+if (image) {
+
+    analyzeOutfit();
+
+} else {
+
+    verdict.textContent = "No outfit image found.";
+
+    why.textContent =
+        "Please return to the upload page and select an outfit.";
+
+}
+
+
+// ========================================
+// SAVE OUTFIT TO WARDROBE
+// ========================================
+
+if (saveButton) {
+
+    saveButton.addEventListener("click", async function () {
+
+        const userId = localStorage.getItem("userId");
+
+
+        // CHECK LOGIN
+
+        if (!userId) {
+
+            alert("Please login before saving your outfit.");
+
+            return;
+
+        }
+
+
+        // CHECK IMAGE AND CATEGORY
+
+        if (!image || !category) {
+
+            alert("Outfit image or category is missing.");
+
+            return;
+
+        }
+
+
+        saveButton.disabled = true;
+
+        saveButton.textContent = "Saving...";
+
+
+        try {
+
+            const response = await fetch(`${API}/api/wardrobe`, {
+
                 method: "POST",
 
                 headers: {
@@ -86,192 +328,88 @@ async function analyzeOutfit() {
 
                 body: JSON.stringify({
 
+                    userId: userId,
                     image: image,
-
                     category: category,
-
-                    skinTone: skinTone,
-
-                    time: time,
-
                     occasion: occasion,
-
-                    style: style
+                    time: time
 
                 })
+
+            });
+
+
+            const data = await readResponse(response);
+
+            console.log("Wardrobe Save Response:", data);
+
+
+            if (!data.success) {
+
+                throw new Error(
+                    data.message || "Unable to save outfit."
+                );
+
             }
-        );
 
 
-        // ----------------------------------------
-        // READ BACKEND RESPONSE
-        // ----------------------------------------
-
-        const data = await response.json();
+            alert("Outfit successfully saved to your wardrobe!");
 
 
-        console.log("Dressaura backend response:", data);
+            // CLEAR TEMPORARY OUTFIT DATA
+
+            localStorage.removeItem("uploadedImage");
+
+            localStorage.removeItem("category");
 
 
-        // ----------------------------------------
-        // CHECK RESPONSE
-        // ----------------------------------------
+            // REDIRECT
 
-        if (!response.ok || !data.success) {
+            window.location.href = "wardrobe.html";
 
-            throw new Error(
-                data.error ||
-                data.message ||
-                "Dressaura AI could not analyze the outfit."
-            );
 
         }
 
+        catch (error) {
 
-        // ----------------------------------------
-        // GET AI RESULT
-        // ----------------------------------------
+            console.error("Save Outfit Error:", error);
 
-        const result = data.result;
+            alert(error.message);
 
+            saveButton.disabled = false;
 
-        // ----------------------------------------
-        // DISPLAY VERDICT
-        // ----------------------------------------
+            saveButton.innerHTML =
+                "<span>♡</span> Save to Wardrobe";
 
-        document.getElementById("verdict").innerHTML =
-            result.verdict || "No verdict received.";
+        }
 
-
-        // ----------------------------------------
-        // DISPLAY WHY
-        // ----------------------------------------
-
-        document.getElementById("why").innerHTML =
-            result.why || "No explanation received.";
-
-
-        // ----------------------------------------
-        // DISPLAY BEST FOR
-        // ----------------------------------------
-
-        document.getElementById("bestFor").innerHTML =
-            (result.bestFor || [])
-                .map(item => `<li>${item}</li>`)
-                .join("");
-
-
-        // ----------------------------------------
-        // DISPLAY NOT FOR
-        // ----------------------------------------
-
-        document.getElementById("notFor").innerHTML =
-            (result.notFor || [])
-                .map(item => `<li>${item}</li>`)
-                .join("");
-
-
-        // ----------------------------------------
-        // DISPLAY SUGGESTIONS
-        // ----------------------------------------
-
-        document.getElementById("suggestions").innerHTML =
-            (result.suggestions || [])
-                .map(item => `<li>${item}</li>`)
-                .join("");
-
-
-        console.log(
-            "Dressaura AI analysis completed successfully."
-        );
-
-    }
-
-
-    // ========================================
-    // ERROR
-    // ========================================
-
-    catch (error) {
-
-        console.error(
-            "Dressaura AI Error:",
-            error
-        );
-
-
-        document.getElementById("verdict").innerHTML =
-            "Unable to analyze the outfit.";
-
-
-        document.getElementById("why").innerHTML =
-            error.message ||
-            "Something went wrong while connecting to Dressaura AI.";
-
-    }
+    });
 
 }
 
 
 // ========================================
-// START AI ANALYSIS
-// ========================================
-
-if (image) {
-
-    analyzeOutfit();
-
-}
-
-
-// ========================================
-// SAVE BUTTON
-// ========================================
-
-document.getElementById("save").onclick = function () {
-
-    alert("Outfit saved successfully!");
-
-    window.location.href = "wardrobe.html";
-
-};
-// ========================================
-// ASK DRESSAURA CHAT
-// ========================================
-
-const chatInput =
-    document.getElementById("chatInput");
-
-const askButton =
-    document.getElementById("askButton");
-
-const chatMessages =
-    document.getElementById("chatMessages");
-
-
-// ========================================
-// ADD MESSAGE TO CHAT
+// ADD CHAT MESSAGE
 // ========================================
 
 function addChatMessage(message, type) {
 
-    const messageDiv =
-        document.createElement("div");
+    if (!chatMessages) return;
+
+    const messageDiv = document.createElement("div");
 
     messageDiv.classList.add(
         "chat-message",
-        type === "user"
-            ? "user-message"
-            : "ai-message"
+        type === "user" ? "user-message" : "ai-message"
     );
 
     messageDiv.textContent = message;
 
     chatMessages.appendChild(messageDiv);
 
-    // Automatically scroll to newest message
     chatMessages.scrollTop =
         chatMessages.scrollHeight;
+
 }
 
 
@@ -281,145 +419,90 @@ function addChatMessage(message, type) {
 
 async function askDressauraQuestion() {
 
-    const question =
-        chatInput.value.trim();
+    const question = chatInput.value.trim();
+
+    if (!question) return;
 
 
-    // ----------------------------------------
-    // CHECK QUESTION
-    // ----------------------------------------
+    if (!image) {
 
-    if (!question) {
+        addChatMessage(
+            "Please upload an outfit first.",
+            "ai"
+        );
 
         return;
 
     }
 
 
-    // ----------------------------------------
-    // SHOW USER MESSAGE
-    // ----------------------------------------
+    addChatMessage(question, "user");
 
-    addChatMessage(
-        question,
-        "user"
-    );
-
-
-    // Clear input
     chatInput.value = "";
 
-
-    // Disable button while AI is thinking
     askButton.disabled = true;
 
     askButton.textContent = "Thinking...";
 
 
-    // ----------------------------------------
-    // GET CURRENT OUTFIT INFORMATION
-    // ----------------------------------------
-
-    const image =
-        localStorage.getItem("uploadedImage") || "";
-
-    const category =
-        localStorage.getItem("category") || "";
-
-    const skinTone =
-        localStorage.getItem("skinTone") || "";
-
-    const time =
-        localStorage.getItem("time") || "";
-
-    const occasion =
-        localStorage.getItem("occasion") || "";
-
-    const style =
-        localStorage.getItem("style") || "";
-
-
-    // ----------------------------------------
-    // SEND TO BACKEND
-    // ----------------------------------------
-
     try {
 
-        const response = await fetch(
-            "https://dressaura-backend.onrender.com/api/ask",
-            {
-                method: "POST",
+        const response = await fetch(`${API}/api/ask`, {
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
+            method: "POST",
 
-                body: JSON.stringify({
+            headers: {
+                "Content-Type": "application/json"
+            },
 
-                    question: question,
+            body: JSON.stringify({
 
-                    image: image,
+                question: question,
+                image: image,
+                category: category,
+                skinTone: skinTone,
+                time: time,
+                occasion: occasion,
+                style: style
 
-                    category: category,
+            })
 
-                    skinTone: skinTone,
-
-                    time: time,
-
-                    occasion: occasion,
-
-                    style: style
-
-                })
-            }
-        );
+        });
 
 
-        const data =
-            await response.json();
+        const data = await readResponse(response);
+
+        console.log("Dressaura Chat Response:", data);
 
 
-        // ----------------------------------------
-        // ERROR
-        // ----------------------------------------
+        if (!data.success) {
 
-        if (!response.ok) {
-
-            addChatMessage(
-                data.message ||
-                "I couldn't answer that right now.",
-                "ai"
+            throw new Error(
+                data.message || "Unable to get an answer."
             );
 
-            return;
         }
 
 
-        // ----------------------------------------
-        // AI ANSWER
-        // ----------------------------------------
-
         addChatMessage(
-            data.answer,
+            data.answer || "No answer received.",
             "ai"
         );
 
+    }
 
-    } catch (error) {
+    catch (error) {
 
-        console.error(
-            "Ask Dressaura error:",
-            error
-        );
-
+        console.error("Chat Error:", error);
 
         addChatMessage(
-            "I couldn't connect to Dressaura right now. Please make sure the backend is running.",
+            error.message,
             "ai"
         );
 
+    }
 
-    } finally {
+    finally {
 
         askButton.disabled = false;
 
@@ -433,22 +516,20 @@ async function askDressauraQuestion() {
 
 
 // ========================================
-// ASK BUTTON
+// CHAT BUTTON
 // ========================================
 
-askButton.addEventListener(
-    "click",
-    askDressauraQuestion
-);
+if (askButton && chatInput) {
+
+    askButton.addEventListener(
+        "click",
+        askDressauraQuestion
+    );
 
 
-// ========================================
-// ENTER KEY
-// ========================================
+    // ENTER KEY
 
-chatInput.addEventListener(
-    "keydown",
-    function (event) {
+    chatInput.addEventListener("keydown", function (event) {
 
         if (event.key === "Enter") {
 
@@ -458,42 +539,118 @@ chatInput.addEventListener(
 
         }
 
-    }
-);
-document.getElementById("tryonBtn").addEventListener("click", async () => {
-  const person = document.getElementById("personPhoto").files[0];
-  const garment = document.getElementById("garmentPhoto").files[0];
-  const status = document.getElementById("tryonStatus");
-  const img = document.getElementById("tryonResult");
-  const btn = document.getElementById("tryonBtn");
-
-  if (!person || !garment) {
-    status.textContent = "Please choose both photos.";
-    return;
-  }
-
-  const formData = new FormData();
-  formData.append("person", person);
-  formData.append("garment", garment);
-
-  btn.disabled = true;
-  img.style.display = "none";
-  status.textContent = "Generating... this can take up to a minute.";
-
-  try {
-    const res = await fetch("https://dressaura-backend.onrender.com/api/tryon", {
-      method: "POST",
-      body: formData,
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error);
 
-    img.src = data.imageUrl;
-    img.style.display = "block";
-    status.textContent = "";
-  } catch (e) {
-    status.textContent = e.message || "Something went wrong.";
-  } finally {
-    btn.disabled = false;
-  }
-});
+}
+
+
+// ========================================
+// OPTIONAL VIRTUAL TRY-ON
+// ========================================
+
+const tryonButton = document.getElementById("tryonBtn");
+
+if (tryonButton) {
+
+    tryonButton.addEventListener("click", async function () {
+
+        const person =
+            document.getElementById("personPhoto")?.files[0];
+
+        const garment =
+            document.getElementById("garmentPhoto")?.files[0];
+
+        const status =
+            document.getElementById("tryonStatus");
+
+        const resultImage =
+            document.getElementById("tryonResult");
+
+
+        if (!person || !garment) {
+
+            if (status) {
+                status.textContent =
+                    "Please select both photos.";
+            }
+
+            return;
+
+        }
+
+
+        const formData = new FormData();
+
+        formData.append("person", person);
+
+        formData.append("garment", garment);
+
+
+        try {
+
+            tryonButton.disabled = true;
+
+            if (resultImage) {
+                resultImage.style.display = "none";
+            }
+
+            if (status) {
+                status.textContent =
+                    "Generating virtual try-on...";
+            }
+
+
+            const response = await fetch(`${API}/api/tryon`, {
+
+                method: "POST",
+
+                body: formData
+
+            });
+
+
+            const data = await readResponse(response);
+
+
+            if (resultImage && data.imageUrl) {
+
+                resultImage.src = data.imageUrl;
+
+                resultImage.style.display = "block";
+
+            }
+
+            if (status) {
+                status.textContent = "Virtual try-on completed!";
+            }
+
+        }
+
+        catch (error) {
+
+            console.error("Virtual Try-On Error:", error);
+
+            if (status) {
+                status.textContent = error.message;
+            }
+
+        }
+
+        finally {
+
+            tryonButton.disabled = false;
+
+        }
+
+    });
+
+}
+
+
+// ========================================
+// CONNECTION MESSAGE
+// ========================================
+
+console.log(
+    "Dressaura Style Report JavaScript Connected Successfully!"
+);
